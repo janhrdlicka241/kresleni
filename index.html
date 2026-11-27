@@ -300,7 +300,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
 .mo .mtools { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
 .mo .mtools .group { display: flex; gap: 8px; }
 .mo .mtools .spacer { flex: 1; }
-.mo .mat[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--mo-ink), 0 4px 0 var(--mo-edge); }
+.mo .mat[aria-pressed="true"], .mo .mat-toggle[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--mo-ink), 0 4px 0 var(--mo-edge); }
 .mo .sw { width: 30px; height: 12px; border-radius: 6px; flex: none; }
 .mo .mgo { background: var(--mo-green); color: #fff; box-shadow: 0 5px 0 var(--mo-green-edge); font-size: 1.4rem; padding-inline: 26px; }
 .mo .mgo:active { box-shadow: 0 2px 0 var(--mo-green-edge); }
@@ -365,6 +365,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
       <div class="group">
         <button class="mbtn" id="mo-undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="#23323f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl-hide">Zpět</span></button>
         <button class="mbtn" id="mo-clear">Smazat vše</button>
+        <button class="mbtn mat-toggle" id="mo-mirror" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke="#7c4dff" stroke-width="2" stroke-dasharray="3 2.5"/><path d="M9 7L3 17h6zM15 7l6 10h-6z" fill="#d9ccff" stroke="#23323f" stroke-width="1.6" stroke-linejoin="round"/></svg>Zrcadlo</button>
       </div>
       <button class="mbtn" id="mo-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18L12 4z" fill="#ffe08a" stroke="#23323f" stroke-width="1.8" stroke-linejoin="round"/></svg>Nápověda</button>
       <span class="spacer"></span>
@@ -429,7 +430,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     </div>
     <div class="jgrid" id="jgrid"></div>
     <button class="btn-soft parent" id="unlock" hidden></button>
-    <p class="note">Verze 1.18</p>
+    <p class="note">Verze 1.19</p>
   </section>
 
   <section class="screen stories" id="stories" hidden>
@@ -441,7 +442,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     <div id="sBody" style="display:flex;flex-direction:column;gap:18px"></div>
     <button class="btn-soft parent" id="sParent">Pro rodiče: podrž 2 s pro nastavení</button>
     <div class="ppanel" id="sPanel" hidden></div>
-    <p class="note">Verze 1.18</p>
+    <p class="note">Verze 1.19</p>
   </section>
 
   <section class="screen hero" id="hero" hidden>
@@ -2755,14 +2756,14 @@ $('openStories').addEventListener('click', () => { hush(); animToken++; go('stor
 renderHome();
 
 
-// ===================== Mosty (1.18) =====================
+// ===================== Mosty (1.19) =====================
 (() => {
 // ---- bridge physics: joints + beams solved with XPBD (small steps), a car that rolls on the deck ----
 const G = 600;                 // gravity, world units / s²
 const SUBSTEPS = 40;
 const MATERIALS = {
-  drevo: { name: 'Dřevo', maxLen: 140, strength: 9000, compliance: 2.5e-7, density: 0.004, color: '#c98a4b', edge: '#8a5a2b', width: 9 },
-  ocel:  { name: 'Ocel',  maxLen: 180, strength: 20000, compliance: 6e-8, density: 0.009, color: '#8d9db0', edge: '#56657a', width: 8 },
+  drevo: { name: 'Dřevo', maxLen: 145, strength: 9000, compliance: 2.5e-7, density: 0.004, color: '#c98a4b', edge: '#8a5a2b', width: 9 },
+  ocel:  { name: 'Ocel',  maxLen: 185, strength: 20000, compliance: 6e-8, density: 0.009, color: '#8d9db0', edge: '#56657a', width: 8 },
 };
 const CARS = {
   auto:    { name: 'autíčko', mass: 5, len: 46, speed: 85, color: '#e9473a' },
@@ -2891,54 +2892,8 @@ function step(sim, dt) {
 
 if (typeof module !== 'undefined') module.exports = { G, MATERIALS, CARS, solidAt, buildSim, step, supportAt, inNoBuild, segHitsNoBuild, deckR, rocksOf };
 // ---- levels (world is 1000 × 600, deck = road level) ----
-// hint: a working bridge drawn faintly when the child taps Nápověda; [x1,y1,x2,y2,mat]
-const LEVELS = [
-  { id: 1, name: 'Malý potok', deckY: 300, gapL: 400, gapR: 600, water: 470, car: 'auto',
-    anchors: [[400, 300], [600, 300], [400, 380], [600, 380]],
-    intro: 'Postav most přes potok. Začni u oranžové tečky a táhni prstem.',
-    hint: [[400, 300, 500, 300, 'drevo'], [500, 300, 600, 300, 'drevo'], [400, 300, 500, 220, 'drevo'], [500, 220, 600, 300, 'drevo'], [500, 220, 500, 300, 'drevo']] },
-  { id: 2, name: 'Širší potok', deckY: 300, gapL: 360, gapR: 640, water: 480, car: 'auto',
-    anchors: [[360, 300], [640, 300], [360, 400], [640, 400]],
-    intro: 'Mezera je delší. Jeden trám nestačí – poskládej most z trojúhelníků.',
-    hint: (() => { const h = []; const xs = [360, 430, 500, 570, 640]; for (let i = 0; i < 4; i++) { h.push([xs[i], 300, xs[i + 1], 300, 'drevo']); const tx = xs[i] + 35; h.push([xs[i], 300, tx, 240, 'drevo'], [tx, 240, xs[i + 1], 300, 'drevo']); if (i < 3) h.push([tx, 240, tx + 70, 240, 'drevo']); } return h; })() },
-  { id: 3, name: 'Řeka se skálou', deckY: 300, gapL: 300, gapR: 700, water: 490, car: 'auto', rock: { x0: 470, x1: 530, top: 400 },
-    anchors: [[300, 300], [700, 300], [300, 390], [700, 390], [500, 400]],
-    intro: 'Uprostřed řeky je skála. Opři o ni most!',
-    hint: [[300, 300, 400, 300, 'drevo'], [400, 300, 500, 300, 'drevo'], [500, 300, 600, 300, 'drevo'], [600, 300, 700, 300, 'drevo'],
-      [300, 300, 400, 230, 'drevo'], [400, 230, 500, 300, 'drevo'], [400, 230, 400, 300, 'drevo'],
-      [500, 300, 600, 230, 'drevo'], [600, 230, 700, 300, 'drevo'], [600, 230, 600, 300, 'drevo'], [500, 400, 500, 300, 'drevo']] },
-  { id: 4, name: 'Velká propast', deckY: 300, gapL: 280, gapR: 720, water: 500, car: 'dodavka',
-    anchors: [[280, 300], [720, 300], [280, 420], [720, 420]],
-    intro: 'Přijede těžká dodávka. Použij i ocel – je silnější než dřevo.',
-    hint: (() => { const h = []; const xs = []; for (let x = 280; x <= 720; x += 55) xs.push(x); for (let i = 0; i < xs.length - 1; i++) { h.push([xs[i], 300, xs[i + 1], 300, 'ocel']); const tx = xs[i] + 27.5; h.push([xs[i], 300, tx, 235, 'drevo'], [tx, 235, xs[i + 1], 300, 'drevo']); if (i < xs.length - 2) h.push([tx, 235, tx + 55, 235, 'ocel']); } h.push([280, 420, 335, 300, 'ocel'], [720, 420, 665, 300, 'ocel']); return h; })() },
-  { id: 5, name: 'Dva ostrůvky', deckY: 300, gapL: 260, gapR: 740, water: 490, car: 'auto',
-    rocks: [{ x0: 400, x1: 440, top: 410 }, { x0: 560, x1: 600, top: 410 }],
-    anchors: [[260, 300], [740, 300], [260, 390], [740, 390], [420, 410], [580, 410]],
-    intro: 'Z řeky trčí dvě skály. Opři most o obě.',
-    hint: warren([260, 340, 420, 500, 580, 660, 740], 300, 240, 'drevo', 'drevo').concat([[420, 410, 420, 300, 'drevo'], [580, 410, 580, 300, 'drevo']]) },
-  { id: 6, name: 'Lodička', deckY: 300, gapL: 300, gapR: 700, water: 470, car: 'auto',
-    noBuild: { x0: 420, x1: 580, y0: 322, y1: 470 },
-    anchors: [[300, 300], [700, 300], [300, 400], [700, 400]],
-    intro: 'Pod mostem musí proplout lodička. Do modrého rámečku nestav – posilni most nahoře.',
-    hint: warren([300, 350, 400, 450, 500, 550, 600, 650, 700], 300, 235, 'ocel', 'drevo') },
-  { id: 7, name: 'Do kopce', deckY: 300, deckYR: 240, gapL: 320, gapR: 680, water: 480, car: 'auto',
-    anchors: [[320, 300], [680, 240], [320, 390], [680, 340]],
-    intro: 'Druhý břeh je výš. Postav most, který stoupá do kopce.',
-    hint: (() => { const pts = [0, 1, 2, 3, 4].map(i => [320 + 90 * i, 300 - 15 * i]); const h = []; for (let i = 0; i < 4; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], tx = (x1 + x2) / 2, ty = (y1 + y2) / 2 - 62; h.push([x1, y1, x2, y2, 'drevo'], [x1, y1, tx, ty, 'drevo'], [tx, ty, x2, y2, 'drevo']); if (i < 3) h.push([tx, ty, tx + 90, ty - 15, 'drevo']); } return h; })() },
-  { id: 8, name: 'Kamion', deckY: 300, gapL: 330, gapR: 670, water: 490, car: 'kamion', rocks: [{ x0: 470, x1: 530, top: 400 }],
-    anchors: [[330, 300], [670, 300], [330, 400], [670, 400], [500, 400]],
-    intro: 'Jede těžký kamion! Cesta pod ním by měla být z oceli.',
-    hint: warren([330, 415, 500, 585, 670], 300, 230, 'ocel', 'drevo').concat([[500, 400, 500, 300, 'ocel']]) },
-  { id: 9, name: 'Bez podpěr', deckY: 300, gapL: 340, gapR: 660, water: 490, car: 'dodavka',
-    anchors: [[340, 300], [660, 300]],
-    intro: 'Tady nejsou žádné spodní kotvy. Most musí držet sám – trojúhelníky nahoře.',
-    hint: warren([340, 404, 468, 532, 596, 660], 300, 235, 'ocel', 'drevo') },
-  { id: 10, name: 'Velká řeka', deckY: 300, gapL: 220, gapR: 780, water: 500, car: 'kamion',
-    rocks: [{ x0: 360, x1: 400, top: 420 }, { x0: 600, x1: 640, top: 420 }],
-    anchors: [[220, 300], [780, 300], [220, 410], [780, 410], [380, 420], [620, 420]],
-    intro: 'Nejdelší most ze všech a přijede kamion. Použij všechno, co ses naučil.',
-    hint: warren([220, 300, 380, 460, 540, 620, 700, 780], 300, 230, 'ocel', 'ocel').concat([[380, 420, 380, 300, 'ocel'], [620, 420, 620, 300, 'ocel']]) },
-];
+// Every level has its own grid step (grid) starting at (gapL, deckY): the gap splits into whole "dílky",
+// and all anchors and the hint bridge sit exactly on grid dots. hint: [x1,y1,x2,y2,mat]
 
 // Warren truss: deck joints xs at deckY, top joints halfway between at topY
 function warren(xs, deckY, topY, deckMat, webMat) {
@@ -2950,6 +2905,57 @@ function warren(xs, deckY, topY, deckMat, webMat) {
   }
   return h;
 }
+const range = (a, b, s) => { const r = []; for (let x = a; x <= b + 0.01; x += s) r.push(x); return r; };
+
+const LEVELS = [
+  { id: 1, name: 'Malý potok', deckY: 300, gapL: 400, gapR: 600, grid: 50, water: 470, car: 'auto',
+    anchors: [[400, 300], [600, 300], [400, 400], [600, 400]],
+    intro: 'Postav most přes potok. Začni u oranžové tečky a táhni prstem.',
+    hint: [[400, 300, 500, 300, 'drevo'], [500, 300, 600, 300, 'drevo'], [400, 300, 500, 200, 'drevo'], [500, 200, 600, 300, 'drevo'], [500, 200, 500, 300, 'drevo']] },
+  { id: 2, name: 'Širší potok', deckY: 300, gapL: 340, gapR: 660, grid: 40, water: 480, car: 'auto',
+    anchors: [[340, 300], [660, 300], [340, 380], [660, 380]],
+    intro: 'Mezera je delší. Jeden trám nestačí – poskládej most z trojúhelníků.',
+    hint: warren(range(340, 660, 80), 300, 220, 'drevo', 'drevo') },
+  { id: 3, name: 'Řeka se skálou', deckY: 300, gapL: 300, gapR: 700, grid: 50, water: 490, car: 'auto', rocks: [{ x0: 470, x1: 530, top: 400 }],
+    anchors: [[300, 300], [700, 300], [300, 400], [700, 400], [500, 400]],
+    intro: 'Uprostřed řeky je skála. Opři o ni most!',
+    hint: [[300, 300, 400, 300, 'drevo'], [400, 300, 500, 300, 'drevo'], [500, 300, 600, 300, 'drevo'], [600, 300, 700, 300, 'drevo'],
+      [300, 300, 400, 200, 'drevo'], [400, 200, 500, 300, 'drevo'], [400, 200, 400, 300, 'drevo'],
+      [500, 300, 600, 200, 'drevo'], [600, 200, 700, 300, 'drevo'], [600, 200, 600, 300, 'drevo'], [500, 400, 500, 300, 'drevo']] },
+  { id: 4, name: 'Velká propast', deckY: 300, gapL: 250, gapR: 750, grid: 50, water: 500, car: 'dodavka',
+    anchors: [[250, 300], [750, 300], [250, 400], [750, 400]],
+    intro: 'Přijede těžká dodávka. Použij i ocel – je silnější než dřevo.',
+    hint: warren(range(250, 750, 100), 300, 200, 'ocel', 'ocel').concat([[250, 400, 300, 300, 'ocel'], [750, 400, 700, 300, 'ocel']]) },
+  { id: 5, name: 'Dva ostrůvky', deckY: 300, gapL: 260, gapR: 740, grid: 40, water: 490, car: 'auto',
+    rocks: [{ x0: 400, x1: 440, top: 420 }, { x0: 560, x1: 600, top: 420 }],
+    anchors: [[260, 300], [740, 300], [260, 380], [740, 380], [420, 420], [580, 420]],
+    intro: 'Z řeky trčí dvě skály. Opři most o obě.',
+    hint: warren(range(260, 740, 80), 300, 220, 'drevo', 'drevo').concat([[420, 420, 420, 300, 'drevo'], [580, 420, 580, 300, 'drevo']]) },
+  { id: 6, name: 'Lodička', deckY: 300, gapL: 300, gapR: 700, grid: 50, water: 470, car: 'auto',
+    noBuild: { x0: 400, x1: 600, y0: 325, y1: 470 },
+    anchors: [[300, 300], [700, 300], [300, 400], [700, 400]],
+    intro: 'Pod mostem musí proplout lodička. Do modrého rámečku nestav – posilni most nahoře.',
+    hint: warren(range(300, 700, 100), 300, 200, 'ocel', 'drevo') },
+  { id: 7, name: 'Do kopce', deckY: 300, deckYR: 180, gapL: 320, gapR: 680, grid: 40, water: 480, car: 'auto', asym: true,
+    anchors: [[320, 300], [680, 180], [320, 380], [680, 260]],
+    intro: 'Druhý břeh je výš. Postav most, který stoupá do kopce.',
+    hint: [[320, 300, 440, 260, 'drevo'], [440, 260, 560, 220, 'drevo'], [560, 220, 680, 180, 'drevo'],
+      [320, 300, 400, 220, 'drevo'], [400, 220, 440, 260, 'drevo'], [440, 260, 520, 180, 'drevo'], [520, 180, 560, 220, 'drevo'], [560, 220, 640, 140, 'drevo'], [640, 140, 680, 180, 'drevo'],
+      [400, 220, 520, 180, 'drevo'], [520, 180, 640, 140, 'drevo']] },
+  { id: 8, name: 'Kamion', deckY: 300, gapL: 340, gapR: 660, grid: 40, water: 490, car: 'kamion', rocks: [{ x0: 470, x1: 530, top: 420 }],
+    anchors: [[340, 300], [660, 300], [340, 380], [660, 380], [500, 420]],
+    intro: 'Jede těžký kamion! Cesta pod ním by měla být z oceli.',
+    hint: warren(range(340, 660, 80), 300, 220, 'ocel', 'drevo').concat([[500, 420, 500, 300, 'ocel']]) },
+  { id: 9, name: 'Bez podpěr', deckY: 300, gapL: 340, gapR: 660, grid: 40, water: 490, car: 'dodavka',
+    anchors: [[340, 300], [660, 300]],
+    intro: 'Tady nejsou žádné spodní kotvy. Most musí držet sám – trojúhelníky nahoře.',
+    hint: warren(range(340, 660, 80), 300, 220, 'ocel', 'drevo') },
+  { id: 10, name: 'Velká řeka', deckY: 300, gapL: 220, gapR: 780, grid: 40, water: 500, car: 'kamion',
+    rocks: [{ x0: 360, x1: 400, top: 420 }, { x0: 600, x1: 640, top: 420 }],
+    anchors: [[220, 300], [780, 300], [220, 380], [780, 380], [380, 420], [620, 420]],
+    intro: 'Nejdelší most ze všech a přijede kamion. Použij všechno, co ses naučil.',
+    hint: warren(range(220, 780, 80), 300, 220, 'ocel', 'ocel').concat([[380, 420, 380, 300, 'ocel'], [620, 420, 620, 300, 'ocel']]) },
+];
 
 // turn a list of [x1,y1,x2,y2,mat] into a design with shared joints
 function designFrom(lv, list) {
@@ -2965,10 +2971,11 @@ if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prot
 const $ = id => document.getElementById('mo-' + id);
 const STAR = '<svg class="mstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-const GRID = 20, WORLD_W = 1000, WORLD_H = 600;
+const WORLD_W = 1000, WORLD_H = 600;
 
 let lv = null, design = null, history = [], tool = 'drevo', mode = 'build', sim = null, showHint = false;
-let drag = null, view = { s: 1, ox: 0, oy: 0, w: 0, h: 0 }, splashes = [], tClock = 0;
+let mirrorOn = ls.get('mosty-zrcadlo') === true;
+let drag = null, view = { s: 1, ox: 0, oy: 0, w: 0, h: 0, dpr: 1 }, splashes = [], tClock = 0;
 
 // ---------- sound (made in the browser, starts after the first tap) ----------
 let actx = null;
@@ -3106,7 +3113,7 @@ const cv = $('cv'), ctx = cv.getContext('2d');
 function resize() {
   const r = $('stage').getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-  view.w = cv.width; view.h = cv.height;
+  view.w = cv.width; view.h = cv.height; view.dpr = r.width ? cv.width / r.width : 1;
   view.s = Math.min(view.w / WORLD_W, view.h / WORLD_H);
   view.ox = (view.w - WORLD_W * view.s) / 2; view.oy = (view.h - WORLD_H * view.s) / 2;
 }
@@ -3118,9 +3125,14 @@ function render() {
   drawScene(ctx, lv, view.w, view.h, s, view.ox, view.oy, tClock, { zone: mode === 'build' });
   // grid dots while building
   if (mode === 'build') {
-    ctx.fillStyle = 'rgba(35,50,63,.22)';
-    for (let x = lv.gapL - 60; x <= lv.gapR + 60; x += GRID) for (let y = 120; y < lv.water - 6; y += GRID) {
-      if (solidAt(lv, x, y) || inNoBuild(lv, x, y)) continue; ctx.beginPath(); ctx.arc(X(x), Y(y), 1.8 * s, 0, 7); ctx.fill();
+    const gs = gstep(), y0 = lv.deckY - Math.floor((lv.deckY - 100) / gs) * gs;
+    ctx.fillStyle = 'rgba(35,50,63,.30)';
+    for (let x = lv.gapL - 2 * gs; x <= lv.gapR + 2 * gs + 0.1; x += gs) for (let y = y0; y < lv.water - 6; y += gs) {
+      if (solidAt(lv, x, y) || inNoBuild(lv, x, y)) continue; ctx.beginPath(); ctx.arc(X(x), Y(y), 3.2 * s, 0, 7); ctx.fill();
+    }
+    if (mirrorOn && mirrorable()) {
+      ctx.strokeStyle = 'rgba(124,77,255,.55)'; ctx.lineWidth = 3 * s; ctx.setLineDash([10 * s, 8 * s]);
+      ctx.beginPath(); ctx.moveTo(X(axis()), Y(110)); ctx.lineTo(X(axis()), Y(lv.water)); ctx.stroke(); ctx.setLineDash([]);
     }
   }
   // hint ghost
@@ -3141,7 +3153,10 @@ function render() {
     const A = design.joints[drag.from], M = MATERIALS[tool];
     ctx.strokeStyle = 'rgba(35,50,63,.18)'; ctx.lineWidth = 2 * s; ctx.setLineDash([6 * s, 6 * s]);
     ctx.beginPath(); ctx.arc(X(A.x), Y(A.y), M.maxLen * s, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    if (drag.ok) drawBeam(ctx, X(A.x), Y(A.y), X(drag.to.x), Y(drag.to.y), tool, s, null, 0.85);
+    if (drag.ok) {
+      drawBeam(ctx, X(A.x), Y(A.y), X(drag.to.x), Y(drag.to.y), tool, s, null, 0.85);
+      if (mirrorOn && mirrorable()) drawBeam(ctx, X(mx(A.x)), Y(A.y), X(mx(drag.to.x)), Y(drag.to.y), tool, s, null, 0.4);
+    }
     else { ctx.strokeStyle = '#e5432f'; ctx.lineWidth = 7 * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(A.x), Y(A.y)); ctx.lineTo(X(drag.to.x), Y(drag.to.y)); ctx.stroke(); }
     drawJoint(ctx, X(drag.to.x), Y(drag.to.y), s, false, true);
   }
@@ -3156,11 +3171,51 @@ function render() {
   ctx.fillStyle = '#e8f7ff';
   for (const p of splashes) { ctx.globalAlpha = Math.max(0, p.life); ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 4 * s, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
+  if (drag && drag.to) drawLens(X(drag.to.x), Y(drag.to.y));
 }
+
+// magnifier above the finger: shows the dot the beam will end on, and how long the beam is in grid steps
+function drawLens(tx, ty) {
+  const d = view.dpr, r = 58 * d, off = 120 * d;
+  let lx = tx, ly = ty - off;
+  if (ly - r < 6 * d) { ly = ty + off; }
+  lx = Math.max(r + 6 * d, Math.min(view.w - r - 6 * d, lx));
+  ctx.save();
+  ctx.beginPath(); ctx.arc(lx, ly, r, 0, 7); ctx.closePath(); ctx.clip();
+  ctx.drawImage(cv, tx - r / 2, ty - r / 2, r, r, lx - r, ly - r, 2 * r, 2 * r);
+  ctx.restore();
+  ctx.lineWidth = 4 * d; ctx.strokeStyle = drag.ok ? '#23323f' : '#e5432f';
+  ctx.beginPath(); ctx.arc(lx, ly, r, 0, 7); ctx.stroke();
+  ctx.lineWidth = 2 * d; ctx.beginPath(); ctx.arc(lx, ly, 12 * d, 0, 7); ctx.stroke();
+  // label: how many grid steps across and up
+  const A = design.joints[drag.from], gs = gstep();
+  const cx = Math.round((drag.to.x - A.x) / gs), cy = Math.round((A.y - drag.to.y) / gs);
+  const parts = [];
+  if (cx) parts.push(Math.abs(cx) + (cx > 0 ? ' →' : ' ←'));
+  if (cy) parts.push(Math.abs(cy) + (cy > 0 ? ' ↑' : ' ↓'));
+  let text = parts.join('   ') || '•';
+  if (!drag.ok && drag.why === 'long') text = 'moc dlouhý';
+  else if (!drag.ok && drag.why === 'ground') text = 'do země ne';
+  else if (!drag.ok && drag.why === 'boat') text = 'tady pluje loď';
+  ctx.font = `800 ${Math.round(19 * d)}px "Baloo 2", sans-serif`;
+  const w = ctx.measureText(text).width + 24 * d, h = 32 * d, bx = lx - w / 2, by = (ly < ty ? ly - r - h - 6 * d : ly + r + 6 * d);
+  ctx.fillStyle = drag.ok ? '#23323f' : '#e5432f';
+  ctx.beginPath(); ctx.roundRect(bx, by, w, h, 12 * d); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, lx, by + h / 2 + 1 * d);
+  ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+}
+
+// ---------- grid: each level has its own step, starting at the left edge of the gap and the road ----------
+const gstep = () => lv.grid || 40;
+const snapX = x => lv.gapL + Math.round((x - lv.gapL) / gstep()) * gstep();
+const snapY = y => lv.deckY + Math.round((y - lv.deckY) / gstep()) * gstep();
+const mirrorable = () => !lv.asym;
+const axis = () => (lv.gapL + lv.gapR) / 2;
+const mx = x => 2 * axis() - x;
 
 // ---------- building ----------
 function snapshot() { history.push(JSON.stringify(design)); if (history.length > 80) history.shift(); }
-function saveDesign() { ls.set('mosty-most-' + lv.id, design); }
+function saveDesign() { ls.set('mosty2-most-' + lv.id, design); }
 function freshDesign() { return { joints: lv.anchors.map(([x, y]) => ({ x, y, anchor: true })), beams: [] }; }
 function nearestJoint(p, rad) { let best = -1, bd = rad; design.joints.forEach((j, i) => { const d = Math.hypot(j.x - p.x, j.y - p.y); if (d < bd) { bd = d; best = i; } }); return best; }
 function segDist(p, A, B) { const vx = B.x - A.x, vy = B.y - A.y, t = Math.max(0, Math.min(1, ((p.x - A.x) * vx + (p.y - A.y) * vy) / (vx * vx + vy * vy))); return Math.hypot(A.x + vx * t - p.x, A.y + vy * t - p.y); }
@@ -3172,10 +3227,10 @@ function cleanup() {
   design.beams = design.beams.map(b => ({ ...b, a: map[b.a], b: map[b.b] }));
 }
 function evaluateDrag(p) {
-  const A = design.joints[drag.from], hitR = 26 / view.s;
+  const A = design.joints[drag.from], hitR = Math.min(26 / view.s, gstep() * 0.45);
   let target = null, ji = nearestJoint(p, hitR);
   if (ji >= 0 && ji !== drag.from) target = { x: design.joints[ji].x, y: design.joints[ji].y, ji };
-  else target = { x: Math.round(p.x / GRID) * GRID, y: Math.round(p.y / GRID) * GRID, ji: -1 };
+  else target = { x: snapX(p.x), y: snapY(p.y), ji: -1 };
   const len = Math.hypot(target.x - A.x, target.y - A.y), M = MATERIALS[tool];
   let why = '';
   if (len < 15) why = 'short';
@@ -3192,10 +3247,32 @@ function finishDrag() {
     let bi = drag.to.ji;
     if (bi < 0) { design.joints.push({ x: drag.to.x, y: drag.to.y }); bi = design.joints.length - 1; }
     design.beams.push({ a: drag.from, b: bi, mat: tool });
+    if (mirrorOn && mirrorable()) addMirror(design.joints[drag.from], design.joints[bi], tool);
     saveDesign(); sndClick();
   } else if (drag.why === 'long') say(MATERIALS[tool].name + ' je na takový trám moc krátké. Udělej mezi tím další tečku.');
   else if (drag.why === 'ground') say('Do země se stavět nedá. Trám veď vzduchem.');
   else if (drag.why === 'boat') say('Tady musí proplout lodička. Do modrého rámečku nestav.');
+}
+// the mirrored copy of a beam on the other side of the river
+const same = (a, b) => Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5;
+function jointAt(x, y, create) {
+  let i = design.joints.findIndex(j => Math.abs(j.x - x) < 0.5 && Math.abs(j.y - y) < 0.5);
+  if (i < 0 && create && !solidAt(lv, x, y) && !inNoBuild(lv, x, y)) { design.joints.push({ x, y }); i = design.joints.length - 1; }
+  return i;
+}
+function addMirror(A, B, mat) {
+  const A2 = { x: mx(A.x), y: A.y }, B2 = { x: mx(B.x), y: B.y };
+  if ((same(A2, A) && same(B2, B)) || (same(A2, B) && same(B2, A))) return;   // the beam is its own mirror image
+  const ia = jointAt(A2.x, A2.y, true), ib = jointAt(B2.x, B2.y, true);
+  if (ia < 0 || ib < 0 || ia === ib) return;
+  if (design.beams.some(b => (b.a === ia && b.b === ib) || (b.a === ib && b.b === ia))) return;
+  design.beams.push({ a: ia, b: ib, mat });
+}
+function mirrorIndex(bi) {
+  const b = design.beams[bi], A = design.joints[b.a], B = design.joints[b.b];
+  const ia = jointAt(mx(A.x), A.y, false), ib = jointAt(mx(B.x), B.y, false);
+  if (ia < 0 || ib < 0) return -1;
+  return design.beams.findIndex((c, i) => i !== bi && ((c.a === ia && c.b === ib) || (c.a === ib && c.b === ia)));
 }
 cv.addEventListener('pointerdown', e => {
   if (mode !== 'build') return;
@@ -3204,12 +3281,18 @@ cv.addEventListener('pointerdown', e => {
   if (tool === 'guma') {
     let best = -1, bd = 16 / view.s * 1.4;
     design.beams.forEach((b, i) => { const d = segDist(p, design.joints[b.a], design.joints[b.b]); if (d < bd) { bd = d; best = i; } });
-    if (best >= 0) { snapshot(); design.beams.splice(best, 1); cleanup(); saveDesign(); noise(0.12, 900, 0.4); }
+    if (best >= 0) {
+      snapshot();
+      const twin = mirrorOn && mirrorable() ? mirrorIndex(best) : -1;
+      design.beams = design.beams.filter((_, i) => i !== best && i !== twin);
+      cleanup(); saveDesign(); noise(0.12, 900, 0.4);
+    }
     return;
   }
-  const ji = nearestJoint(p, 30 / view.s * 1.2);
+  const ji = nearestJoint(p, Math.max(30 / view.s, gstep() * 0.5));
   if (ji < 0) { say('Začni u tečky – oranžové nebo bílé.'); return; }
   drag = { from: ji, to: null, ok: false };
+  $('bubble').style.visibility = 'hidden';          // keep the magnifier label visible while dragging
   cv.setPointerCapture(e.pointerId);
 });
 cv.addEventListener('pointermove', e => {
@@ -3217,9 +3300,9 @@ cv.addEventListener('pointermove', e => {
   const r = cv.getBoundingClientRect(), dpr = cv.width / r.width;
   evaluateDrag(toWorld((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr));
 });
-const endDrag = () => { if (drag) { finishDrag(); drag = null; } };
+const endDrag = () => { if (drag) { finishDrag(); drag = null; } $('bubble').style.visibility = ''; };
 cv.addEventListener('pointerup', endDrag);
-cv.addEventListener('pointercancel', () => { drag = null; });
+cv.addEventListener('pointercancel', () => { drag = null; $('bubble').style.visibility = ''; });
 
 document.querySelectorAll('#mo-game .mat').forEach(b => b.addEventListener('click', () => {
   tool = b.dataset.mat;
@@ -3230,6 +3313,14 @@ document.querySelectorAll('#mo-game .mat').forEach(b => b.addEventListener('clic
 }));
 $('undo').addEventListener('click', () => { if (!history.length) return; design = JSON.parse(history.pop()); saveDesign(); });
 $('clear').addEventListener('click', () => { if (!design.beams.length) return; snapshot(); design = freshDesign(); saveDesign(); say('Smazáno. Můžeš začít znovu. Když se spleteš, tlačítko Zpět to vrátí.'); });
+function paintMirror() {
+  $('mirror').hidden = !mirrorable();
+  $('mirror').setAttribute('aria-pressed', mirrorOn && mirrorable());
+}
+$('mirror').addEventListener('click', () => {
+  mirrorOn = !mirrorOn; ls.set('mosty-zrcadlo', mirrorOn); paintMirror();
+  say(mirrorOn ? 'Zrcadlo zapnuté. Co postavíš na jedné straně, objeví se i na druhé.' : 'Zrcadlo vypnuté.');
+});
 $('hint').addEventListener('click', () => {
   showHint = !showHint;
   say(showHint ? 'Trojúhelníky drží, čtverce se kroutí. Postav most podle světlých čar.' : 'Nápověda je schovaná.');
@@ -3281,11 +3372,11 @@ function loop(now) {
 
 // ---------- screens ----------
 function openLevel(L) {
-  lv = L; design = ls.get('mosty-most-' + L.id) || freshDesign(); history = []; showHint = false; mode = 'build'; sim = null;
+  lv = L; design = ls.get('mosty2-most-' + L.id) || freshDesign(); history = []; showHint = false; mode = 'build'; sim = null;
   go('mo-game'); $('winBox').hidden = true;
   $('buildTools').hidden = false; $('testTools').hidden = true;
   $('lvName').textContent = L.id + '. ' + L.name;
-  resize(); say(L.intro);
+  resize(); paintMirror(); say(L.intro);
   if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
 }
 $('toMenu').addEventListener('click', () => { quiet(); go('mo-menu'); renderMenu(); });
