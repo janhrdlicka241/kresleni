@@ -430,7 +430,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     </div>
     <div class="jgrid" id="jgrid"></div>
     <button class="btn-soft parent" id="unlock" hidden></button>
-    <p class="note">Verze 1.21</p>
+    <p class="note">Verze 1.22</p>
   </section>
 
   <section class="screen stories" id="stories" hidden>
@@ -442,7 +442,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     <div id="sBody" style="display:flex;flex-direction:column;gap:18px"></div>
     <button class="btn-soft parent" id="sParent">Pro rodiče: podrž 2 s pro nastavení</button>
     <div class="ppanel" id="sPanel" hidden></div>
-    <p class="note">Verze 1.21</p>
+    <p class="note">Verze 1.22</p>
   </section>
 
   <section class="screen hero" id="hero" hidden>
@@ -2756,7 +2756,7 @@ $('openStories').addEventListener('click', () => { hush(); animToken++; go('stor
 renderHome();
 
 
-// ===================== Mosty (1.21) =====================
+// ===================== Mosty (1.22) =====================
 (() => {
 // ---- bridge physics: joints + beams solved with XPBD (small steps), a car that rolls on the deck ----
 const G = 600;                 // gravity, world units / s²
@@ -3185,15 +3185,8 @@ function render() {
   if (drag && drag.to) drawLens(X(drag.to.x), Y(drag.to.y));
 }
 
-// the real bending is only a few points; draw it bigger so children can see the bridge give under the load.
-// Big movements (a collapse) are drawn as they are.
-function shown() {
-  return sim.joints.map(j => {
-    if (j.fixed) return { x: j.x, y: j.y };
-    const dx = j.x - j.rx, dy = j.y - j.ry, d = Math.hypot(dx, dy), k = 1 + 5 * Math.exp(-d / 8);
-    return { x: j.rx + dx * k, y: j.ry + dy * k };
-  });
-}
+// the bridge is drawn where it really is; how hard each beam works is shown by its colour (green → yellow → red)
+function shown() { return sim.joints; }
 
 // magnifier above the finger: shows the dot the beam will end on, and how long the beam is in grid steps
 function drawLens(tx, ty) {
