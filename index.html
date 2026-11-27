@@ -430,7 +430,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     </div>
     <div class="jgrid" id="jgrid"></div>
     <button class="btn-soft parent" id="unlock" hidden></button>
-    <p class="note">Verze 1.19</p>
+    <p class="note">Verze 1.20</p>
   </section>
 
   <section class="screen stories" id="stories" hidden>
@@ -442,7 +442,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     <div id="sBody" style="display:flex;flex-direction:column;gap:18px"></div>
     <button class="btn-soft parent" id="sParent">Pro rodiče: podrž 2 s pro nastavení</button>
     <div class="ppanel" id="sPanel" hidden></div>
-    <p class="note">Verze 1.19</p>
+    <p class="note">Verze 1.20</p>
   </section>
 
   <section class="screen hero" id="hero" hidden>
@@ -2756,14 +2756,14 @@ $('openStories').addEventListener('click', () => { hush(); animToken++; go('stor
 renderHome();
 
 
-// ===================== Mosty (1.19) =====================
+// ===================== Mosty (1.20) =====================
 (() => {
 // ---- bridge physics: joints + beams solved with XPBD (small steps), a car that rolls on the deck ----
 const G = 600;                 // gravity, world units / s²
 const SUBSTEPS = 40;
 const MATERIALS = {
-  drevo: { name: 'Dřevo', maxLen: 145, strength: 9000, compliance: 2.5e-7, density: 0.004, color: '#c98a4b', edge: '#8a5a2b', width: 9 },
-  ocel:  { name: 'Ocel',  maxLen: 185, strength: 20000, compliance: 6e-8, density: 0.009, color: '#8d9db0', edge: '#56657a', width: 8 },
+  drevo: { name: 'Dřevo', maxLen: 145, strength: 9000, compliance: 6e-7, density: 0.004, color: '#c98a4b', edge: '#8a5a2b', width: 9 },
+  ocel:  { name: 'Ocel',  maxLen: 185, strength: 20000, compliance: 1.5e-7, density: 0.009, color: '#8d9db0', edge: '#56657a', width: 8 },
 };
 const CARS = {
   auto:    { name: 'autíčko', mass: 5, len: 46, speed: 85, color: '#e9473a' },
@@ -2790,7 +2790,7 @@ function segHitsNoBuild(lv, x1, y1, x2, y2) {
 
 function buildSim(lv, design) {
   // design: { joints:[{x,y,anchor}], beams:[{a,b,mat}] }
-  const joints = design.joints.map(j => ({ x: j.x, y: j.y, px: j.x, py: j.y, vx: 0, vy: 0, m: 0.2, invm: 0, fixed: !!j.anchor, fx: 0, fy: 0 }));
+  const joints = design.joints.map(j => ({ x: j.x, y: j.y, rx: j.x, ry: j.y, px: j.x, py: j.y, vx: 0, vy: 0, m: 0.2, invm: 0, fixed: !!j.anchor, fx: 0, fy: 0 }));
   const beams = design.beams.map(b => {
     const A = joints[b.a], B = joints[b.b], L0 = Math.hypot(B.x - A.x, B.y - A.y), M = MATERIALS[b.mat];
     A.m += M.density * L0 / 2; B.m += M.density * L0 / 2;
@@ -2860,7 +2860,7 @@ function step(sim, dt) {
       const A = joints[bm.a], B = joints[bm.b], w = A.invm + B.invm;
       if (!w) continue;
       const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1e-6, C = L - bm.L0;
-      const alpha = MATERIALS[bm.mat].compliance / (h * h);
+      const alpha = MATERIALS[bm.mat].compliance * bm.L0 / (h * h);       // longer beams stretch more
       const dl = (-C) / (w + alpha);
       const nx = dx / L, ny = dy / L;
       A.x -= nx * dl * A.invm; A.y -= ny * dl * A.invm;
@@ -2925,7 +2925,7 @@ const LEVELS = [
   { id: 4, name: 'Velká propast', deckY: 300, gapL: 250, gapR: 750, grid: 50, water: 500, car: 'dodavka',
     anchors: [[250, 300], [750, 300], [250, 400], [750, 400]],
     intro: 'Přijede těžká dodávka. Použij i ocel – je silnější než dřevo.',
-    hint: warren(range(250, 750, 100), 300, 200, 'ocel', 'ocel').concat([[250, 400, 300, 300, 'ocel'], [750, 400, 700, 300, 'ocel']]) },
+    hint: warren(range(250, 750, 100), 300, 200, 'ocel', 'ocel').concat([[250, 400, 350, 300, 'ocel'], [750, 400, 650, 300, 'ocel']]) },
   { id: 5, name: 'Dva ostrůvky', deckY: 300, gapL: 260, gapR: 740, grid: 40, water: 490, car: 'auto',
     rocks: [{ x0: 400, x1: 440, top: 420 }, { x0: 560, x1: 600, top: 420 }],
     anchors: [[260, 300], [740, 300], [260, 380], [740, 380], [420, 420], [580, 420]],
@@ -3145,7 +3145,8 @@ function render() {
   if (mode === 'build') {
     for (const b of design.beams) { const A = design.joints[b.a], B = design.joints[b.b]; drawBeam(ctx, X(A.x), Y(A.y), X(B.x), Y(B.y), b.mat, s); }
   } else if (sim) {
-    for (const b of sim.beams) { if (b.broken) continue; const A = sim.joints[b.a], B = sim.joints[b.b]; drawBeam(ctx, X(A.x), Y(A.y), X(B.x), Y(B.y), b.mat, s, b.load); }
+    const D = shown();
+    for (const b of sim.beams) { if (b.broken) continue; const A = D[b.a], B = D[b.b]; drawBeam(ctx, X(A.x), Y(A.y), X(B.x), Y(B.y), b.mat, s, b.load); }
     for (const d of sim.debris) drawBeam(ctx, X(d.x1), Y(d.y1), X(d.x2), Y(d.y2), d.mat, s, null, Math.max(0, d.life));
   }
   // drag preview
@@ -3161,17 +3162,32 @@ function render() {
     drawJoint(ctx, X(drag.to.x), Y(drag.to.y), s, false, true);
   }
   // joints
-  const js = mode === 'build' ? design.joints : (sim ? sim.joints.map((j, i) => ({ ...j, anchor: design.joints[i].anchor })) : []);
+  const js = mode === 'build' ? design.joints : (sim ? shown().map((j, i) => ({ ...j, anchor: design.joints[i].anchor })) : []);
   const pulse = mode === 'build' ? 1 + 0.12 * Math.sin(tClock * 5) : 1;
   js.forEach((j, i) => { if (mode === 'test' && !j.anchor && !sim.beams.some(b => !b.broken && (b.a === i || b.b === i))) return; drawJoint(ctx, X(j.x), Y(j.y), s * (j.anchor ? pulse : 1), j.anchor, drag && drag.from === i); });
   // car
   if (mode === 'build') { const c = CARS[lv.car]; drawCar(ctx, c, X, Y, s, [lv.deckY, lv.deckY], lv.gapL - 150, 0); }
-  else if (sim) { const c = sim.car; drawCar(ctx, c, X, Y, s, [c.wheels[0].y, c.wheels[1].y], c.x, sim.time); }
+  else if (sim) {
+    const c = sim.car, D = shown();
+    // a wheel on a beam follows the beam as it is drawn (with the bending made visible)
+    const wy = w => { if (!w.on || !w.on.beam || w.on.beam.broken) return w.y; const A = D[w.on.beam.a], B = D[w.on.beam.b]; return A.y + (B.y - A.y) * w.on.t; };
+    drawCar(ctx, c, X, Y, s, [wy(c.wheels[0]), wy(c.wheels[1])], c.x, sim.time);
+  }
   // splash drops
   ctx.fillStyle = '#e8f7ff';
   for (const p of splashes) { ctx.globalAlpha = Math.max(0, p.life); ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 4 * s, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
   if (drag && drag.to) drawLens(X(drag.to.x), Y(drag.to.y));
+}
+
+// the real bending is only a few points; draw it bigger so children can see the bridge give under the load.
+// Big movements (a collapse) are drawn as they are.
+function shown() {
+  return sim.joints.map(j => {
+    if (j.fixed) return { x: j.x, y: j.y };
+    const dx = j.x - j.rx, dy = j.y - j.ry, d = Math.hypot(dx, dy), k = 1 + 5 * Math.exp(-d / 8);
+    return { x: j.rx + dx * k, y: j.ry + dy * k };
+  });
 }
 
 // magnifier above the finger: shows the dot the beam will end on, and how long the beam is in grid steps
