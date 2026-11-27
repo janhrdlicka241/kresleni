@@ -430,7 +430,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     </div>
     <div class="jgrid" id="jgrid"></div>
     <button class="btn-soft parent" id="unlock" hidden></button>
-    <p class="note">Verze 1.20</p>
+    <p class="note">Verze 1.21</p>
   </section>
 
   <section class="screen stories" id="stories" hidden>
@@ -442,7 +442,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     <div id="sBody" style="display:flex;flex-direction:column;gap:18px"></div>
     <button class="btn-soft parent" id="sParent">Pro rodiče: podrž 2 s pro nastavení</button>
     <div class="ppanel" id="sPanel" hidden></div>
-    <p class="note">Verze 1.20</p>
+    <p class="note">Verze 1.21</p>
   </section>
 
   <section class="screen hero" id="hero" hidden>
@@ -2756,7 +2756,7 @@ $('openStories').addEventListener('click', () => { hush(); animToken++; go('stor
 renderHome();
 
 
-// ===================== Mosty (1.20) =====================
+// ===================== Mosty (1.21) =====================
 (() => {
 // ---- bridge physics: joints + beams solved with XPBD (small steps), a car that rolls on the deck ----
 const G = 600;                 // gravity, world units / s²
@@ -3137,8 +3137,13 @@ function render() {
   }
   // hint ghost
   if (showHint && mode === 'build') {
-    ctx.setLineDash([12 * s, 10 * s]); ctx.lineWidth = 7 * s; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.85)';
-    for (const [x1, y1, x2, y2] of lv.hint) { ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke(); }
+    ctx.lineCap = 'round';
+    for (const [x1, y1, x2, y2, m] of lv.hint) {
+      ctx.setLineDash([]); ctx.lineWidth = 11 * s; ctx.strokeStyle = 'rgba(255,255,255,.75)';
+      ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke();
+      ctx.setLineDash([12 * s, 9 * s]); ctx.lineWidth = 6 * s; ctx.strokeStyle = m === 'ocel' ? 'rgba(86,101,122,.9)' : 'rgba(176,112,52,.9)';
+      ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke();
+    }
     ctx.setLineDash([]);
   }
   // beams
@@ -3231,6 +3236,13 @@ const mx = x => 2 * axis() - x;
 
 // ---------- building ----------
 function snapshot() { history.push(JSON.stringify(design)); if (history.length > 80) history.shift(); }
+function mergeJoints(d) {
+  const keyOf = j => Math.round(j.x) + ',' + Math.round(j.y), first = {}, map = [], joints = [];
+  d.joints.forEach((j, i) => { const k = keyOf(j); if (first[k] === undefined) { first[k] = joints.length; joints.push(j); } else if (j.anchor) joints[first[k]].anchor = true; map[i] = first[k]; });
+  const seen = new Set(), beams = [];
+  for (const b of d.beams) { const a = map[b.a], c = map[b.b], k = Math.min(a, c) + '-' + Math.max(a, c); if (a === c || seen.has(k)) continue; seen.add(k); beams.push({ ...b, a, b: c }); }
+  return { joints, beams };
+}
 function saveDesign() { ls.set('mosty2-most-' + lv.id, design); }
 function freshDesign() { return { joints: lv.anchors.map(([x, y]) => ({ x, y, anchor: true })), beams: [] }; }
 function nearestJoint(p, rad) { let best = -1, bd = rad; design.joints.forEach((j, i) => { const d = Math.hypot(j.x - p.x, j.y - p.y); if (d < bd) { bd = d; best = i; } }); return best; }
@@ -3246,10 +3258,15 @@ function evaluateDrag(p) {
   const A = design.joints[drag.from], hitR = Math.min(26 / view.s, gstep() * 0.45);
   let target = null, ji = nearestJoint(p, hitR);
   if (ji >= 0 && ji !== drag.from) target = { x: design.joints[ji].x, y: design.joints[ji].y, ji };
-  else target = { x: snapX(p.x), y: snapY(p.y), ji: -1 };
+  else {
+    target = { x: snapX(p.x), y: snapY(p.y), ji: -1 };
+    const at = design.joints.findIndex(j => Math.abs(j.x - target.x) < 0.5 && Math.abs(j.y - target.y) < 0.5);
+    if (at >= 0) target.ji = at;                       // the dot already holds a joint: connect to it
+  }
+  if (target.ji === drag.from) target.ji = -2;
   const len = Math.hypot(target.x - A.x, target.y - A.y), M = MATERIALS[tool];
   let why = '';
-  if (len < 15) why = 'short';
+  if (len < 15 || target.ji === -2) why = 'short';
   else if (len > M.maxLen + 0.5) why = 'long';
   else if (target.ji < 0 && solidAt(lv, target.x, target.y)) why = 'ground';
   else if (segHitsNoBuild(lv, A.x, A.y, target.x, target.y)) why = 'boat';
@@ -3339,7 +3356,8 @@ $('mirror').addEventListener('click', () => {
 });
 $('hint').addEventListener('click', () => {
   showHint = !showHint;
-  say(showHint ? 'Trojúhelníky drží, čtverce se kroutí. Postav most podle světlých čar.' : 'Nápověda je schovaná.');
+  const steel = lv.hint.some(h => h[4] === 'ocel');
+  say(showHint ? 'Trojúhelníky drží, čtverce se kroutí. Postav most podle čar' + (steel ? ': hnědé jsou ze dřeva, šedé z oceli.' : '.') : 'Nápověda je schovaná.');
 });
 
 // ---------- testing ----------
@@ -3388,7 +3406,7 @@ function loop(now) {
 
 // ---------- screens ----------
 function openLevel(L) {
-  lv = L; design = ls.get('mosty2-most-' + L.id) || freshDesign(); history = []; showHint = false; mode = 'build'; sim = null;
+  lv = L; design = mergeJoints(ls.get('mosty2-most-' + L.id) || freshDesign()); history = []; showHint = false; mode = 'build'; sim = null;
   go('mo-game'); $('winBox').hidden = true;
   $('buildTools').hidden = false; $('testTools').hidden = true;
   $('lvName').textContent = L.id + '. ' + L.name;
