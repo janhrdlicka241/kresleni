@@ -268,6 +268,51 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
 }
 @media (max-width: 560px) { .cmp-body { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ---- Mosty (bridge game, 1.18) — every rule scoped to .mo ---- */
+.mo { --mo-panel: #ffffff; --mo-ink: #23323f; --mo-muted: #5b7083; --mo-edge: #a9cbe4; --mo-green: #3bb26b; --mo-green-edge: #23864c; --mo-red: #e5432f; --mo-wood: #c98a4b; --mo-steel: #8d9db0; --mo-gold: #f2a900; }
+.mo button { font-family: var(--display); font-weight: 800; border: 0; cursor: pointer; color: inherit; font-size: inherit; }
+.mo button:focus-visible { outline: 4px solid var(--mo-red); outline-offset: 2px; }
+.mo .mbtn { background: var(--mo-panel); border-radius: 16px; padding: 10px 16px; font-size: 1.1rem; box-shadow: 0 4px 0 var(--mo-edge); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; color: var(--mo-ink); }
+.mo .mbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--mo-edge); }
+.mo .mbtn svg { width: 26px; height: 26px; flex: none; }
+.mo .mstar { width: 1em; height: 1em; fill: var(--mo-gold); flex: none; }
+.mo .mstar.off { fill: #c9d7e3; }
+.mo-menu { overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }
+.mo-menu .mhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mo-menu .mhead h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; flex: 1; min-width: 0; }
+.mo-menu > p { margin: 0; color: var(--mo-muted); font-size: 1.15rem; font-weight: 700; max-width: 60ch; }
+.mo .mlevels { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.mo .lcard { background: var(--mo-panel); border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 5px 0 var(--mo-edge); text-align: left; }
+.mo .lcard:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--mo-edge); }
+.mo .lcard canvas { width: 100%; aspect-ratio: 5 / 3; border-radius: 14px; display: block; }
+.mo .lcard .row { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+.mo .lcard b { font-family: var(--display); font-size: 1.3rem; flex: 1; }
+.mo .lcard .num { font-family: var(--display); font-weight: 800; color: var(--mo-muted); }
+.mo-game { display: flex; flex-direction: column; gap: 10px; }
+.mo-game .mtop { display: flex; align-items: center; gap: 10px; }
+.mo-game .mtop h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mo .mstage { position: relative; flex: 1; min-height: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 5px 0 var(--mo-edge); background: #bfe3fb; }
+.mo .mstage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.mo .mbubble { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: min(92%, 640px); background: rgba(255,255,255,.94); border-radius: 18px; padding: 10px 16px; font-weight: 800; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.3; box-shadow: 0 4px 0 rgba(35,50,63,.12); display: flex; gap: 10px; align-items: center; color: var(--mo-ink); }
+.mo .msay { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--mo-ink); display: grid; place-items: center; }
+.mo .msay svg { width: 22px; height: 22px; fill: #fff; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mo .msay svg .w { fill: none; }
+.mo .mtools { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.mo .mtools .group { display: flex; gap: 8px; }
+.mo .mtools .spacer { flex: 1; }
+.mo .mat[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--mo-ink), 0 4px 0 var(--mo-edge); }
+.mo .sw { width: 30px; height: 12px; border-radius: 6px; flex: none; }
+.mo .mgo { background: var(--mo-green); color: #fff; box-shadow: 0 5px 0 var(--mo-green-edge); font-size: 1.4rem; padding-inline: 26px; }
+.mo .mgo:active { box-shadow: 0 2px 0 var(--mo-green-edge); }
+.mo .moverlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(35,50,63,.35); }
+.mo .mcard { background: var(--mo-panel); border-radius: 24px; padding: 22px 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; max-width: min(90%, 460px); box-shadow: 0 8px 0 rgba(35,50,63,.18); color: var(--mo-ink); }
+.mo .mcard h2 { font-size: 2rem; }
+.mo .mcard p { margin: 0; font-weight: 700; font-size: 1.15rem; color: var(--mo-muted); }
+.mo .mcard .bigstar { width: 84px; height: 84px; fill: var(--mo-gold); animation: mo-pop .5s cubic-bezier(.3,1.6,.6,1); }
+.mo .mcard .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+@keyframes mo-pop { from { transform: scale(.2) rotate(-30deg); } to { transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .mo .mcard .bigstar { animation: none; } }
+@media (max-width: 640px) { .mo .mtools .spacer { display: none; } .mo .mbtn { padding: 8px 12px; font-size: 1rem; } .mo .lbl-hide { display: none; } }
 </style>
 
 <div class="app">
@@ -280,7 +325,55 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     </div>
     <div class="badges" id="badges"></div>
     <button class="story-banner" id="openStories"><span class="sb-ico">📖</span><span class="sb-txt"><b>Pohádky</b><small>Vymysli si vlastní pohádku s obrázky a předčítáním</small></span><span class="sb-go">▶</span></button>
+    <button class="story-banner bridge-banner" id="openBridges"><span class="sb-ico">🌉</span><span class="sb-txt"><b>Mosty</b><small>Postav most přes vodu a pusť po něm autíčko</small></span><span class="sb-go">▶</span></button>
     <div id="sections"></div>
+  </section>
+
+  <section class="screen mo mo-menu" id="mo-menu" hidden>
+    <div class="mhead">
+      <button class="mbtn" id="mo-home">◀ Domů</button>
+      <h1>Mosty</h1>
+      <span class="mbtn" id="mo-totalStars"></span>
+    </div>
+    <p>Postav most přes vodu a pusť po něm autíčko. Když most vydrží, dostaneš hvězdičku.</p>
+    <div class="mlevels" id="mo-levels"></div>
+  </section>
+
+  <section class="screen mo mo-game" id="mo-game" hidden>
+    <div class="mtop">
+      <button class="mbtn" id="mo-toMenu">◀ Úrovně</button>
+      <h2 id="mo-lvName"></h2>
+    </div>
+    <div class="mstage" id="mo-stage">
+      <canvas id="mo-cv"></canvas>
+      <div class="mbubble" id="mo-bubble"><button class="msay" id="mo-say" aria-label="Přečíst nahlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button><span id="mo-msg"></span></div>
+      <div class="moverlay" id="mo-winBox" hidden>
+        <div class="mcard">
+          <svg class="bigstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>
+          <h2>Most vydržel!</h2>
+          <p id="mo-winText"></p>
+          <div class="row"><button class="mbtn" id="mo-again">Postavit znovu</button><button class="mbtn mgo" id="mo-next">Další úroveň ▶</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="mtools" id="mo-buildTools">
+      <div class="group">
+        <button class="mbtn mat" data-mat="drevo" aria-pressed="true"><span class="sw" style="background:var(--mo-wood)"></span>Dřevo</button>
+        <button class="mbtn mat" data-mat="ocel" aria-pressed="false"><span class="sw" style="background:var(--mo-steel)"></span>Ocel</button>
+        <button class="mbtn mat" data-mat="guma" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l9-9 6 6-6 6H8z" fill="#f39aa9" stroke="#23323f" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11l6 6" stroke="#23323f" stroke-width="1.8"/></svg>Guma</button>
+      </div>
+      <div class="group">
+        <button class="mbtn" id="mo-undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="#23323f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl-hide">Zpět</span></button>
+        <button class="mbtn" id="mo-clear">Smazat vše</button>
+      </div>
+      <button class="mbtn" id="mo-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18L12 4z" fill="#ffe08a" stroke="#23323f" stroke-width="1.8" stroke-linejoin="round"/></svg>Nápověda</button>
+      <span class="spacer"></span>
+      <button class="mbtn mgo" id="mo-test">Jeď! ▶</button>
+    </div>
+    <div class="mtools" id="mo-testTools" hidden>
+      <span class="spacer"></span>
+      <button class="mbtn mgo" id="mo-backBuild">◀ Stavět dál</button>
+    </div>
   </section>
 
   <section class="screen draw" id="draw" hidden>
@@ -336,7 +429,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     </div>
     <div class="jgrid" id="jgrid"></div>
     <button class="btn-soft parent" id="unlock" hidden></button>
-    <p class="note">Verze 1.17</p>
+    <p class="note">Verze 1.18</p>
   </section>
 
   <section class="screen stories" id="stories" hidden>
@@ -348,7 +441,7 @@ button:focus-visible, .btn:focus-within { outline: 4px solid var(--new); outline
     <div id="sBody" style="display:flex;flex-direction:column;gap:18px"></div>
     <button class="btn-soft parent" id="sParent">Pro rodiče: podrž 2 s pro nastavení</button>
     <div class="ppanel" id="sPanel" hidden></div>
-    <p class="note">Verze 1.17</p>
+    <p class="note">Verze 1.18</p>
   </section>
 
   <section class="screen hero" id="hero" hidden>
@@ -1537,7 +1630,7 @@ const BADGES = [
 function go(name) { document.querySelectorAll('.screen').forEach(s => { s.hidden = s.id !== name; }); const sc = $(name); if (sc && sc.scrollTo) sc.scrollTo(0, 0); if (name === 'home') renderHome(); if (name === 'journal') renderJournal(); if (name === 'stories') renderStories(); }
 
 function renderHome() {
-  const total = doneCount() + Object.keys(progress.done).filter(k => k.startsWith('p:')).length;
+  const total = doneCount() + Object.keys(progress.done).filter(k => k.startsWith('p:') || k.startsWith('m:')).length;
   $('stars').innerHTML = STAR + total;
   $('stars').setAttribute('aria-label', total + ' hvězdiček');
   $('openJournal').textContent = 'Můj deník (' + journal().length + ')';
@@ -2661,6 +2754,566 @@ $('openStories').addEventListener('click', () => { hush(); animToken++; go('stor
 
 renderHome();
 
+
+// ===================== Mosty (1.18) =====================
+(() => {
+// ---- bridge physics: joints + beams solved with XPBD (small steps), a car that rolls on the deck ----
+const G = 600;                 // gravity, world units / s²
+const SUBSTEPS = 40;
+const MATERIALS = {
+  drevo: { name: 'Dřevo', maxLen: 140, strength: 9000, compliance: 2.5e-7, density: 0.004, color: '#c98a4b', edge: '#8a5a2b', width: 9 },
+  ocel:  { name: 'Ocel',  maxLen: 180, strength: 20000, compliance: 6e-8, density: 0.009, color: '#8d9db0', edge: '#56657a', width: 8 },
+};
+const CARS = {
+  auto:    { name: 'autíčko', mass: 5, len: 46, speed: 85, color: '#e9473a' },
+  dodavka: { name: 'dodávka', mass: 9, len: 62, speed: 75, color: '#2f8fd8' },
+  kamion:  { name: 'kamion', mass: 16, len: 82, speed: 65, color: '#3bb26b' },
+};
+
+// level: { gapL, gapR, deckY, water, anchors:[[x,y]], rock?:{x0,x1,top}, car }
+const deckR = lv => lv.deckYR ?? lv.deckY;
+const rocksOf = lv => lv.rocks || (lv.rock ? [lv.rock] : []);
+function solidAt(lv, x, y) {
+  if (x <= lv.gapL && y > lv.deckY + 0.5) return true;
+  if (x >= lv.gapR && y > deckR(lv) + 0.5) return true;
+  for (const r of rocksOf(lv)) if (x > r.x0 && x < r.x1 && y > r.top + 0.5) return true;
+  return false;
+}
+// the boat lane: nothing may be built inside it
+function inNoBuild(lv, x, y) { const z = lv.noBuild; return !!z && x > z.x0 && x < z.x1 && y > z.y0 && y < z.y1; }
+function segHitsNoBuild(lv, x1, y1, x2, y2) {
+  if (!lv.noBuild) return false;
+  for (let i = 0; i <= 24; i++) { const t = i / 24; if (inNoBuild(lv, x1 + (x2 - x1) * t, y1 + (y2 - y1) * t)) return true; }
+  return false;
+}
+
+function buildSim(lv, design) {
+  // design: { joints:[{x,y,anchor}], beams:[{a,b,mat}] }
+  const joints = design.joints.map(j => ({ x: j.x, y: j.y, px: j.x, py: j.y, vx: 0, vy: 0, m: 0.2, invm: 0, fixed: !!j.anchor, fx: 0, fy: 0 }));
+  const beams = design.beams.map(b => {
+    const A = joints[b.a], B = joints[b.b], L0 = Math.hypot(B.x - A.x, B.y - A.y), M = MATERIALS[b.mat];
+    A.m += M.density * L0 / 2; B.m += M.density * L0 / 2;
+    return { a: b.a, b: b.b, mat: b.mat, L0, lambda: 0, force: 0, load: 0, broken: false };
+  });
+  joints.forEach(j => j.invm = j.fixed ? 0 : 1 / j.m);
+  const car = { ...CARS[lv.car], x: lv.gapL - 150, wheels: [], state: 'drive', t: 0 };
+  car.wheels = [{ dx: car.len / 2, y: lv.deckY, vy: 0, on: null }, { dx: -car.len / 2, y: lv.deckY, vy: 0, on: null }];
+  return { lv, joints, beams, car, time: 0, debris: [], events: [] };
+}
+
+// road under a wheel: the beam (or ground) right below it
+function supportAt(sim, x, y, cur) {
+  const lv = sim.lv;
+  if (x <= lv.gapL) return { ground: true, y: lv.deckY };
+  if (x >= lv.gapR) return { ground: true, y: deckR(lv) };
+  let best = null;
+  for (const bm of sim.beams) {
+    if (bm.broken) continue;
+    const A = sim.joints[bm.a], B = sim.joints[bm.b];
+    const x0 = Math.min(A.x, B.x), x1 = Math.max(A.x, B.x);
+    if (x < x0 || x > x1 || x1 - x0 < 1) continue;
+    const t = (x - A.x) / (B.x - A.x), yy = A.y + (B.y - A.y) * t;
+    if (Math.abs((B.y - A.y) / (B.x - A.x)) > 1.2) continue;     // too steep to drive on
+    if (yy < y - 10 || yy > y + 22) continue;                      // must be right under the wheel
+    // drive on the beam closest to the wheel (the road), keep the current one when it still fits
+    const score = Math.abs(yy - y) - (cur && cur.beam === bm ? 3 : 0);
+    if (!best || score < best.score) best = { beam: bm, t, y: yy, score };
+  }
+  return best;
+}
+
+function step(sim, dt) {
+  const { joints, beams, car, lv } = sim;
+  const h = dt / SUBSTEPS;
+  for (let s = 0; s < SUBSTEPS; s++) {
+    // car: move along, find support, put its weight on the joints
+    joints.forEach(j => { j.fx = 0; j.fy = 0; });
+    if (car.state === 'drive') {
+      car.x += car.speed * h;
+      for (const w of car.wheels) {
+        const wx = car.x + w.dx, sup = supportAt(sim, wx, w.y, w.on);
+        if (sup) {
+          w.on = sup; w.vy = 0; w.y = sup.y;
+          if (sup.beam) {
+            const F = car.mass * G / 2, A = joints[sup.beam.a], B = joints[sup.beam.b];
+            A.fy += F * (1 - sup.t); B.fy += F * sup.t;
+          }
+        } else { w.on = null; w.vy += G * h; w.y += w.vy * h; }
+      }
+      if (car.wheels.every(w => !w.on) && car.wheels[0].y > lv.deckY + 60) car.state = 'fall';
+      if (car.x - car.len / 2 > lv.gapR + 40) { car.state = 'win'; sim.events.push('win'); }
+    } else if (car.state === 'fall') {
+      for (const w of car.wheels) { w.vy += G * h; w.y += w.vy * h; }
+      car.x += car.speed * 0.4 * h;
+      if (car.wheels[0].y > lv.water + 10) { car.state = 'splash'; sim.events.push('splash'); }
+    }
+    // predict
+    for (const j of joints) {
+      if (j.fixed) continue;
+      j.vx += j.fx * j.invm * h; j.vy += (G + j.fy * j.invm) * h;
+      j.px = j.x; j.py = j.y; j.x += j.vx * h; j.y += j.vy * h;
+    }
+    // constraints
+    for (const bm of beams) {
+      if (bm.broken) continue;
+      const A = joints[bm.a], B = joints[bm.b], w = A.invm + B.invm;
+      if (!w) continue;
+      const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1e-6, C = L - bm.L0;
+      const alpha = MATERIALS[bm.mat].compliance / (h * h);
+      const dl = (-C) / (w + alpha);
+      const nx = dx / L, ny = dy / L;
+      A.x -= nx * dl * A.invm; A.y -= ny * dl * A.invm;
+      B.x += nx * dl * B.invm; B.y += ny * dl * B.invm;
+      bm.force = -dl / (h * h);                                     // + tension, - compression
+    }
+    // velocities, keep joints out of the ground
+    for (const j of joints) {
+      if (j.fixed) continue;
+      j.vx = (j.x - j.px) / h * 0.9995; j.vy = (j.y - j.py) / h * 0.9995;
+      if (j.y > lv.water + 40) { j.y = lv.water + 40; j.vy = 0; j.vx *= 0.9; }
+    }
+    // stress and breaking (smoothed so one jolt does not snap a beam)
+    for (const bm of beams) {
+      if (bm.broken) continue;
+      const r = Math.abs(bm.force) / MATERIALS[bm.mat].strength;
+      bm.load += (r - bm.load) * Math.min(1, h * 25);
+      if (bm.load > 1) {
+        bm.broken = true; sim.events.push('crack');
+        const A = joints[bm.a], B = joints[bm.b];
+        sim.debris.push({ x1: A.x, y1: A.y, x2: B.x, y2: B.y, mx: (A.x + B.x) / 2, my: (A.y + B.y) / 2, vx: (A.vx + B.vx) / 2, vy: (A.vy + B.vy) / 2, mat: bm.mat, life: 1 });
+      }
+    }
+  }
+  for (const d of sim.debris) { d.vy += G * dt; d.y1 += d.vy * dt; d.y2 += d.vy * dt; d.x1 += d.vx * dt; d.x2 += d.vx * dt; d.life -= dt * 0.5; }
+  sim.debris = sim.debris.filter(d => d.life > 0);
+  sim.time += dt;
+}
+
+if (typeof module !== 'undefined') module.exports = { G, MATERIALS, CARS, solidAt, buildSim, step, supportAt, inNoBuild, segHitsNoBuild, deckR, rocksOf };
+// ---- levels (world is 1000 × 600, deck = road level) ----
+// hint: a working bridge drawn faintly when the child taps Nápověda; [x1,y1,x2,y2,mat]
+const LEVELS = [
+  { id: 1, name: 'Malý potok', deckY: 300, gapL: 400, gapR: 600, water: 470, car: 'auto',
+    anchors: [[400, 300], [600, 300], [400, 380], [600, 380]],
+    intro: 'Postav most přes potok. Začni u oranžové tečky a táhni prstem.',
+    hint: [[400, 300, 500, 300, 'drevo'], [500, 300, 600, 300, 'drevo'], [400, 300, 500, 220, 'drevo'], [500, 220, 600, 300, 'drevo'], [500, 220, 500, 300, 'drevo']] },
+  { id: 2, name: 'Širší potok', deckY: 300, gapL: 360, gapR: 640, water: 480, car: 'auto',
+    anchors: [[360, 300], [640, 300], [360, 400], [640, 400]],
+    intro: 'Mezera je delší. Jeden trám nestačí – poskládej most z trojúhelníků.',
+    hint: (() => { const h = []; const xs = [360, 430, 500, 570, 640]; for (let i = 0; i < 4; i++) { h.push([xs[i], 300, xs[i + 1], 300, 'drevo']); const tx = xs[i] + 35; h.push([xs[i], 300, tx, 240, 'drevo'], [tx, 240, xs[i + 1], 300, 'drevo']); if (i < 3) h.push([tx, 240, tx + 70, 240, 'drevo']); } return h; })() },
+  { id: 3, name: 'Řeka se skálou', deckY: 300, gapL: 300, gapR: 700, water: 490, car: 'auto', rock: { x0: 470, x1: 530, top: 400 },
+    anchors: [[300, 300], [700, 300], [300, 390], [700, 390], [500, 400]],
+    intro: 'Uprostřed řeky je skála. Opři o ni most!',
+    hint: [[300, 300, 400, 300, 'drevo'], [400, 300, 500, 300, 'drevo'], [500, 300, 600, 300, 'drevo'], [600, 300, 700, 300, 'drevo'],
+      [300, 300, 400, 230, 'drevo'], [400, 230, 500, 300, 'drevo'], [400, 230, 400, 300, 'drevo'],
+      [500, 300, 600, 230, 'drevo'], [600, 230, 700, 300, 'drevo'], [600, 230, 600, 300, 'drevo'], [500, 400, 500, 300, 'drevo']] },
+  { id: 4, name: 'Velká propast', deckY: 300, gapL: 280, gapR: 720, water: 500, car: 'dodavka',
+    anchors: [[280, 300], [720, 300], [280, 420], [720, 420]],
+    intro: 'Přijede těžká dodávka. Použij i ocel – je silnější než dřevo.',
+    hint: (() => { const h = []; const xs = []; for (let x = 280; x <= 720; x += 55) xs.push(x); for (let i = 0; i < xs.length - 1; i++) { h.push([xs[i], 300, xs[i + 1], 300, 'ocel']); const tx = xs[i] + 27.5; h.push([xs[i], 300, tx, 235, 'drevo'], [tx, 235, xs[i + 1], 300, 'drevo']); if (i < xs.length - 2) h.push([tx, 235, tx + 55, 235, 'ocel']); } h.push([280, 420, 335, 300, 'ocel'], [720, 420, 665, 300, 'ocel']); return h; })() },
+  { id: 5, name: 'Dva ostrůvky', deckY: 300, gapL: 260, gapR: 740, water: 490, car: 'auto',
+    rocks: [{ x0: 400, x1: 440, top: 410 }, { x0: 560, x1: 600, top: 410 }],
+    anchors: [[260, 300], [740, 300], [260, 390], [740, 390], [420, 410], [580, 410]],
+    intro: 'Z řeky trčí dvě skály. Opři most o obě.',
+    hint: warren([260, 340, 420, 500, 580, 660, 740], 300, 240, 'drevo', 'drevo').concat([[420, 410, 420, 300, 'drevo'], [580, 410, 580, 300, 'drevo']]) },
+  { id: 6, name: 'Lodička', deckY: 300, gapL: 300, gapR: 700, water: 470, car: 'auto',
+    noBuild: { x0: 420, x1: 580, y0: 322, y1: 470 },
+    anchors: [[300, 300], [700, 300], [300, 400], [700, 400]],
+    intro: 'Pod mostem musí proplout lodička. Do modrého rámečku nestav – posilni most nahoře.',
+    hint: warren([300, 350, 400, 450, 500, 550, 600, 650, 700], 300, 235, 'ocel', 'drevo') },
+  { id: 7, name: 'Do kopce', deckY: 300, deckYR: 240, gapL: 320, gapR: 680, water: 480, car: 'auto',
+    anchors: [[320, 300], [680, 240], [320, 390], [680, 340]],
+    intro: 'Druhý břeh je výš. Postav most, který stoupá do kopce.',
+    hint: (() => { const pts = [0, 1, 2, 3, 4].map(i => [320 + 90 * i, 300 - 15 * i]); const h = []; for (let i = 0; i < 4; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], tx = (x1 + x2) / 2, ty = (y1 + y2) / 2 - 62; h.push([x1, y1, x2, y2, 'drevo'], [x1, y1, tx, ty, 'drevo'], [tx, ty, x2, y2, 'drevo']); if (i < 3) h.push([tx, ty, tx + 90, ty - 15, 'drevo']); } return h; })() },
+  { id: 8, name: 'Kamion', deckY: 300, gapL: 330, gapR: 670, water: 490, car: 'kamion', rocks: [{ x0: 470, x1: 530, top: 400 }],
+    anchors: [[330, 300], [670, 300], [330, 400], [670, 400], [500, 400]],
+    intro: 'Jede těžký kamion! Cesta pod ním by měla být z oceli.',
+    hint: warren([330, 415, 500, 585, 670], 300, 230, 'ocel', 'drevo').concat([[500, 400, 500, 300, 'ocel']]) },
+  { id: 9, name: 'Bez podpěr', deckY: 300, gapL: 340, gapR: 660, water: 490, car: 'dodavka',
+    anchors: [[340, 300], [660, 300]],
+    intro: 'Tady nejsou žádné spodní kotvy. Most musí držet sám – trojúhelníky nahoře.',
+    hint: warren([340, 404, 468, 532, 596, 660], 300, 235, 'ocel', 'drevo') },
+  { id: 10, name: 'Velká řeka', deckY: 300, gapL: 220, gapR: 780, water: 500, car: 'kamion',
+    rocks: [{ x0: 360, x1: 400, top: 420 }, { x0: 600, x1: 640, top: 420 }],
+    anchors: [[220, 300], [780, 300], [220, 410], [780, 410], [380, 420], [620, 420]],
+    intro: 'Nejdelší most ze všech a přijede kamion. Použij všechno, co ses naučil.',
+    hint: warren([220, 300, 380, 460, 540, 620, 700, 780], 300, 230, 'ocel', 'ocel').concat([[380, 420, 380, 300, 'ocel'], [620, 420, 620, 300, 'ocel']]) },
+];
+
+// Warren truss: deck joints xs at deckY, top joints halfway between at topY
+function warren(xs, deckY, topY, deckMat, webMat) {
+  const h = [];
+  for (let i = 0; i < xs.length - 1; i++) {
+    const tx = (xs[i] + xs[i + 1]) / 2;
+    h.push([xs[i], deckY, xs[i + 1], deckY, deckMat], [xs[i], deckY, tx, topY, webMat], [tx, topY, xs[i + 1], deckY, webMat]);
+    if (i < xs.length - 2) h.push([tx, topY, (xs[i + 1] + xs[i + 2]) / 2, topY, deckMat]);
+  }
+  return h;
+}
+
+// turn a list of [x1,y1,x2,y2,mat] into a design with shared joints
+function designFrom(lv, list) {
+  const joints = lv.anchors.map(([x, y]) => ({ x, y, anchor: true }));
+  const idx = (x, y) => { let i = joints.findIndex(j => Math.abs(j.x - x) < 0.5 && Math.abs(j.y - y) < 0.5); if (i < 0) { joints.push({ x, y }); i = joints.length - 1; } return i; };
+  const beams = list.map(([x1, y1, x2, y2, mat]) => ({ a: idx(x1, y1), b: idx(x2, y2), mat }));
+  return { joints, beams };
+}
+if (typeof module !== 'undefined') module.exports = { LEVELS, designFrom };
+
+// ---- game ----
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+const $ = id => document.getElementById('mo-' + id);
+const STAR = '<svg class="mstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const GRID = 20, WORLD_W = 1000, WORLD_H = 600;
+
+let lv = null, design = null, history = [], tool = 'drevo', mode = 'build', sim = null, showHint = false;
+let drag = null, view = { s: 1, ox: 0, oy: 0, w: 0, h: 0 }, splashes = [], tClock = 0;
+
+// ---------- sound (made in the browser, starts after the first tap) ----------
+let actx = null;
+function audio() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return actx; }
+function noise(dur, freq, vol) {
+  const a = audio(); if (!a) return;
+  const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+  const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = vol;
+  src.buffer = buf; src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+}
+function tones(list) {
+  const a = audio(); if (!a) return;
+  list.forEach(([fr, t, d]) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = fr; g.gain.setValueAtTime(0.0001, a.currentTime + t); g.gain.exponentialRampToValueAtTime(0.25, a.currentTime + t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t + d); o.connect(g); g.connect(a.destination); o.start(a.currentTime + t); o.stop(a.currentTime + t + d + 0.05); });
+}
+const sndCrack = () => noise(0.25, 1800, 0.9), sndSplash = () => noise(0.9, 500, 1.2), sndWin = () => tones([[523, 0, .2], [659, .15, .2], [784, .3, .2], [1047, .45, .45]]), sndClick = () => tones([[880, 0, .06]]);
+
+// ---------- speech: uses the app's own voice and its read-aloud switch ----------
+function say(text, aloud = true) { $('msg').textContent = text; $('bubble').hidden = !text; if (aloud && typeof voiceOn !== 'undefined' && voiceOn && typeof speak === 'function') speak(text); }
+$('say').addEventListener('click', () => { if (typeof speak === 'function') speak($('msg').textContent); });
+const quiet = () => { if (typeof hush === 'function') hush(); };
+// stars live in the app's shared progress, as m:<level id>
+const isWon = id => !!(typeof progress !== 'undefined' && progress.done['m:' + id]);
+const markWon = id => { progress.done['m:' + id] = Date.now(); if (typeof saveProgress === 'function') saveProgress(); };
+
+// ---------- drawing the world ----------
+function sceneColors() { return { grass: '#6cc24a', grass2: '#4fa336', earth: '#b0763f', earth2: '#94602f', rock: '#9aa4ae', rock2: '#7b858f', water: '#3aa6e0', water2: '#2a86c4' }; }
+function drawScene(ctx, L, W, H, s, ox, oy, t, opts = {}) {
+  const C = sceneColors(), X = x => ox + x * s, Y = y => oy + y * s;
+  // sky
+  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#8fd0fa'); sky.addColorStop(1, '#e6f6ff');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  // sun
+  ctx.fillStyle = '#ffe36b'; ctx.beginPath(); ctx.arc(X(880), Y(80), 34 * s, 0, 7); ctx.fill();
+  // clouds
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
+  for (const [cx, cy, k] of [[150, 90, 1], [520, 60, .8], [760, 150, .7]]) {
+    const x = ((cx + t * 8 * k) % 1200) - 100;
+    for (const [dx, dy, r] of [[0, 0, 26], [28, -10, 30], [58, 0, 24], [30, 8, 24]]) { ctx.beginPath(); ctx.arc(X(x + dx * k), Y(cy + dy * k), r * k * s, 0, 7); ctx.fill(); }
+  }
+  // far hills
+  ctx.fillStyle = '#a8dca0'; ctx.beginPath(); ctx.moveTo(0, Y(L.deckY - 20));
+  for (let x = -100; x <= 1100; x += 50) ctx.lineTo(X(x), Y(L.deckY - 40 - 30 * Math.sin(x / 120)));
+  ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  // water
+  const wg = ctx.createLinearGradient(0, Y(L.water), 0, H); wg.addColorStop(0, C.water); wg.addColorStop(1, C.water2);
+  ctx.fillStyle = wg; ctx.fillRect(0, Y(L.water), W, H - Y(L.water));
+  ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = Math.max(1.5, 3 * s);
+  for (let row = 0; row < 3; row++) {
+    ctx.beginPath();
+    for (let x = L.gapL - 40; x < L.gapR + 40; x += 6) { const y = L.water + 14 + row * 26 + Math.sin(x / 22 + t * 2 + row) * 3; x === L.gapL - 40 ? ctx.moveTo(X(x), Y(y)) : ctx.lineTo(X(x), Y(y)); }
+    ctx.stroke();
+  }
+  // banks
+  const yR = deckR(L);
+  const bank = (x0, x1, edge, dy) => {
+    ctx.fillStyle = C.earth; ctx.beginPath();
+    ctx.moveTo(x0, Y(dy)); ctx.lineTo(x1, Y(dy)); ctx.lineTo(x1 + edge * 6 * s, H); ctx.lineTo(x0, H); ctx.fill();
+    ctx.strokeStyle = C.earth2; ctx.lineWidth = 3 * s;
+    for (let k = 1; k < 7; k++) { ctx.beginPath(); ctx.moveTo(x0, Y(dy + k * 45)); ctx.lineTo(x1 + edge * 2 * s, Y(dy + k * 45 + (k % 2 ? 6 : -4))); ctx.stroke(); }
+    ctx.fillStyle = C.grass; ctx.fillRect(x0, Y(dy) - 2 * s, x1 - x0, 16 * s);
+    ctx.fillStyle = C.grass2; ctx.fillRect(x0, Y(dy) + 12 * s, x1 - x0, 4 * s);
+    ctx.fillStyle = '#6b7480'; ctx.fillRect(x0, Y(dy) - 3 * s, x1 - x0, 6 * s);
+  };
+  bank(0, X(L.gapL), -1, L.deckY); bank(X(L.gapR), W, 1, yR);
+  // boat lane
+  if (L.noBuild) {
+    const z = L.noBuild, bx = z.x0 + 20 + ((Math.sin(t * 0.6) + 1) / 2) * (z.x1 - z.x0 - 40);
+    if (opts.zone) { ctx.fillStyle = 'rgba(58,166,224,.16)'; ctx.fillRect(X(z.x0), Y(z.y0), (z.x1 - z.x0) * s, (z.y1 - z.y0) * s); ctx.strokeStyle = 'rgba(42,134,196,.8)'; ctx.lineWidth = 3 * s; ctx.setLineDash([10 * s, 8 * s]); ctx.strokeRect(X(z.x0), Y(z.y0), (z.x1 - z.x0) * s, (z.y1 - z.y0) * s); ctx.setLineDash([]); }
+    const by = L.water + 4;
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#23323f'; ctx.lineWidth = 2.5 * s;
+    ctx.beginPath(); ctx.moveTo(X(bx), Y(by - 74)); ctx.lineTo(X(bx), Y(by - 20)); ctx.lineTo(X(bx + 34), Y(by - 20)); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e5432f'; ctx.beginPath(); ctx.moveTo(X(bx - 44), Y(by - 16)); ctx.lineTo(X(bx + 46), Y(by - 16)); ctx.lineTo(X(bx + 32), Y(by + 6)); ctx.lineTo(X(bx - 30), Y(by + 6)); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(bx), Y(by - 74)); ctx.lineTo(X(bx), Y(by - 16)); ctx.stroke();
+  }
+  // rocks
+  for (const r of rocksOf(L)) {
+    ctx.fillStyle = C.rock; ctx.beginPath();
+    ctx.moveTo(X(r.x0 - 14), H); ctx.lineTo(X(r.x0), Y(r.top + 10)); ctx.quadraticCurveTo(X((r.x0 + r.x1) / 2), Y(r.top - 8), X(r.x1), Y(r.top + 10)); ctx.lineTo(X(r.x1 + 14), H); ctx.fill();
+    ctx.strokeStyle = C.rock2; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(X(r.x0 + 8), Y(r.top + 40)); ctx.lineTo(X(r.x0 + 18), Y(r.top + 70)); ctx.moveTo(X(r.x1 - 8), Y(r.top + 30)); ctx.lineTo(X(r.x1 - 16), Y(r.top + 60)); ctx.stroke();
+  }
+  // flag on the far bank
+  ctx.strokeStyle = '#5b4a3a'; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(X(L.gapR + 90), Y(yR)); ctx.lineTo(X(L.gapR + 90), Y(yR - 70)); ctx.stroke();
+  ctx.fillStyle = '#e5432f'; ctx.beginPath(); ctx.moveTo(X(L.gapR + 90), Y(yR - 70)); ctx.lineTo(X(L.gapR + 130), Y(yR - 60)); ctx.lineTo(X(L.gapR + 90), Y(yR - 50)); ctx.fill();
+  if (opts.anchors) for (const [x, y] of L.anchors) drawJoint(ctx, X(x), Y(y), s, true, false);
+}
+
+function drawJoint(ctx, x, y, s, anchor, hot) {
+  const r = (anchor ? 9 : 7) * s * (hot ? 1.35 : 1);
+  ctx.fillStyle = anchor ? '#ff9a1f' : '#ffffff'; ctx.strokeStyle = '#23323f'; ctx.lineWidth = 2.5 * s;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+  if (anchor) { ctx.fillStyle = '#23323f'; ctx.beginPath(); ctx.arc(x, y, 2.6 * s, 0, 7); ctx.fill(); }
+}
+function loadColor(r) {
+  r = Math.max(0, Math.min(1, r));
+  const a = [59, 178, 107], b = [255, 197, 49], c = [229, 67, 47];
+  const m = r < 0.5 ? a.map((v, i) => v + (b[i] - v) * r * 2) : b.map((v, i) => v + (c[i] - v) * (r - 0.5) * 2);
+  return `rgb(${m.map(Math.round).join(',')})`;
+}
+function drawBeam(ctx, x1, y1, x2, y2, mat, s, load, alpha = 1) {
+  const M = MATERIALS[mat]; ctx.globalAlpha = alpha; ctx.lineCap = 'round';
+  ctx.strokeStyle = M.edge; ctx.lineWidth = (M.width + 4) * s; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.strokeStyle = load == null ? M.color : loadColor(load); ctx.lineWidth = M.width * s; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  if (mat === 'ocel' && load == null) { ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2 * s; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+  if (mat === 'drevo' && load == null) { ctx.strokeStyle = 'rgba(138,90,43,.55)'; ctx.lineWidth = 1.5 * s; ctx.setLineDash([10 * s, 8 * s]); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]); }
+  ctx.globalAlpha = 1;
+}
+function drawCar(ctx, car, X, Y, s, wheelsY, x, t) {
+  const [wf, wr] = wheelsY, ang = Math.atan2(wf - wr, car.len), cx = X(x), cy = Y((wf + wr) / 2);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); ctx.scale(s, s);
+  const half = car.len / 2, r = 9, big = car.len > 50;
+  ctx.fillStyle = car.color; ctx.strokeStyle = '#23323f'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  if (big) { ctx.roundRect(-half - 8, -r - 40, car.len + 16, 34, 6); }
+  else { ctx.moveTo(-half - 8, -r - 4); ctx.lineTo(-half - 8, -r - 18); ctx.quadraticCurveTo(-half - 6, -r - 22, -half + 4, -r - 22); ctx.lineTo(-8, -r - 22); ctx.lineTo(2, -r - 36); ctx.lineTo(half - 4, -r - 36); ctx.lineTo(half + 4, -r - 22); ctx.quadraticCurveTo(half + 10, -r - 20, half + 10, -r - 12); ctx.lineTo(half + 10, -r - 4); ctx.closePath(); }
+  ctx.fill(); ctx.stroke();
+  if (big) { ctx.beginPath(); ctx.roundRect(half - 2, -r - 34, 14, 28, 5); ctx.fill(); ctx.stroke(); }
+  // window with a little face
+  ctx.fillStyle = '#d8f1ff'; ctx.beginPath();
+  if (big) ctx.roundRect(half, -r - 30, 9, 12, 3); else { ctx.moveTo(4, -r - 33); ctx.lineTo(half - 6, -r - 33); ctx.lineTo(half, -r - 22); ctx.lineTo(-2, -r - 22); ctx.closePath(); }
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#23323f'; ctx.beginPath(); ctx.arc(big ? half + 5 : half - 9, -r - 27, 1.8, 0, 7); ctx.fill();
+  if (big) { ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '800 12px "Baloo 2", sans-serif'; ctx.fillText('MOSTY', -half - 2, -r - 18); }
+  for (const wx of [half - 4, -half + 4]) {
+    ctx.fillStyle = '#23323f'; ctx.beginPath(); ctx.arc(wx, -r, r, 0, 7); ctx.fill();
+    ctx.fillStyle = '#c9d3dc'; ctx.beginPath(); ctx.arc(wx, -r, 4, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#23323f'; ctx.lineWidth = 1.6; ctx.beginPath(); const a = t * 8; ctx.moveTo(wx + Math.cos(a) * 4, -r + Math.sin(a) * 4); ctx.lineTo(wx - Math.cos(a) * 4, -r - Math.sin(a) * 4); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ---------- canvas ----------
+const cv = $('cv'), ctx = cv.getContext('2d');
+function resize() {
+  const r = $('stage').getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  view.w = cv.width; view.h = cv.height;
+  view.s = Math.min(view.w / WORLD_W, view.h / WORLD_H);
+  view.ox = (view.w - WORLD_W * view.s) / 2; view.oy = (view.h - WORLD_H * view.s) / 2;
+}
+window.addEventListener('resize', () => { if (!$('game').hidden) resize(); });
+const toWorld = (px, py) => ({ x: (px - view.ox) / view.s, y: (py - view.oy) / view.s });
+
+function render() {
+  const s = view.s, X = x => view.ox + x * s, Y = y => view.oy + y * s;
+  drawScene(ctx, lv, view.w, view.h, s, view.ox, view.oy, tClock, { zone: mode === 'build' });
+  // grid dots while building
+  if (mode === 'build') {
+    ctx.fillStyle = 'rgba(35,50,63,.22)';
+    for (let x = lv.gapL - 60; x <= lv.gapR + 60; x += GRID) for (let y = 120; y < lv.water - 6; y += GRID) {
+      if (solidAt(lv, x, y) || inNoBuild(lv, x, y)) continue; ctx.beginPath(); ctx.arc(X(x), Y(y), 1.8 * s, 0, 7); ctx.fill();
+    }
+  }
+  // hint ghost
+  if (showHint && mode === 'build') {
+    ctx.setLineDash([12 * s, 10 * s]); ctx.lineWidth = 7 * s; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    for (const [x1, y1, x2, y2] of lv.hint) { ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+  // beams
+  if (mode === 'build') {
+    for (const b of design.beams) { const A = design.joints[b.a], B = design.joints[b.b]; drawBeam(ctx, X(A.x), Y(A.y), X(B.x), Y(B.y), b.mat, s); }
+  } else if (sim) {
+    for (const b of sim.beams) { if (b.broken) continue; const A = sim.joints[b.a], B = sim.joints[b.b]; drawBeam(ctx, X(A.x), Y(A.y), X(B.x), Y(B.y), b.mat, s, b.load); }
+    for (const d of sim.debris) drawBeam(ctx, X(d.x1), Y(d.y1), X(d.x2), Y(d.y2), d.mat, s, null, Math.max(0, d.life));
+  }
+  // drag preview
+  if (drag && drag.to) {
+    const A = design.joints[drag.from], M = MATERIALS[tool];
+    ctx.strokeStyle = 'rgba(35,50,63,.18)'; ctx.lineWidth = 2 * s; ctx.setLineDash([6 * s, 6 * s]);
+    ctx.beginPath(); ctx.arc(X(A.x), Y(A.y), M.maxLen * s, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    if (drag.ok) drawBeam(ctx, X(A.x), Y(A.y), X(drag.to.x), Y(drag.to.y), tool, s, null, 0.85);
+    else { ctx.strokeStyle = '#e5432f'; ctx.lineWidth = 7 * s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(A.x), Y(A.y)); ctx.lineTo(X(drag.to.x), Y(drag.to.y)); ctx.stroke(); }
+    drawJoint(ctx, X(drag.to.x), Y(drag.to.y), s, false, true);
+  }
+  // joints
+  const js = mode === 'build' ? design.joints : (sim ? sim.joints.map((j, i) => ({ ...j, anchor: design.joints[i].anchor })) : []);
+  const pulse = mode === 'build' ? 1 + 0.12 * Math.sin(tClock * 5) : 1;
+  js.forEach((j, i) => { if (mode === 'test' && !j.anchor && !sim.beams.some(b => !b.broken && (b.a === i || b.b === i))) return; drawJoint(ctx, X(j.x), Y(j.y), s * (j.anchor ? pulse : 1), j.anchor, drag && drag.from === i); });
+  // car
+  if (mode === 'build') { const c = CARS[lv.car]; drawCar(ctx, c, X, Y, s, [lv.deckY, lv.deckY], lv.gapL - 150, 0); }
+  else if (sim) { const c = sim.car; drawCar(ctx, c, X, Y, s, [c.wheels[0].y, c.wheels[1].y], c.x, sim.time); }
+  // splash drops
+  ctx.fillStyle = '#e8f7ff';
+  for (const p of splashes) { ctx.globalAlpha = Math.max(0, p.life); ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 4 * s, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+
+// ---------- building ----------
+function snapshot() { history.push(JSON.stringify(design)); if (history.length > 80) history.shift(); }
+function saveDesign() { ls.set('mosty-most-' + lv.id, design); }
+function freshDesign() { return { joints: lv.anchors.map(([x, y]) => ({ x, y, anchor: true })), beams: [] }; }
+function nearestJoint(p, rad) { let best = -1, bd = rad; design.joints.forEach((j, i) => { const d = Math.hypot(j.x - p.x, j.y - p.y); if (d < bd) { bd = d; best = i; } }); return best; }
+function segDist(p, A, B) { const vx = B.x - A.x, vy = B.y - A.y, t = Math.max(0, Math.min(1, ((p.x - A.x) * vx + (p.y - A.y) * vy) / (vx * vx + vy * vy))); return Math.hypot(A.x + vx * t - p.x, A.y + vy * t - p.y); }
+function cleanup() {
+  const used = new Set(design.beams.flatMap(b => [b.a, b.b]));
+  const keep = design.joints.map((j, i) => j.anchor || used.has(i));
+  const map = []; let n = 0; keep.forEach((k, i) => { map[i] = k ? n++ : -1; });
+  design.joints = design.joints.filter((_, i) => keep[i]);
+  design.beams = design.beams.map(b => ({ ...b, a: map[b.a], b: map[b.b] }));
+}
+function evaluateDrag(p) {
+  const A = design.joints[drag.from], hitR = 26 / view.s;
+  let target = null, ji = nearestJoint(p, hitR);
+  if (ji >= 0 && ji !== drag.from) target = { x: design.joints[ji].x, y: design.joints[ji].y, ji };
+  else target = { x: Math.round(p.x / GRID) * GRID, y: Math.round(p.y / GRID) * GRID, ji: -1 };
+  const len = Math.hypot(target.x - A.x, target.y - A.y), M = MATERIALS[tool];
+  let why = '';
+  if (len < 15) why = 'short';
+  else if (len > M.maxLen + 0.5) why = 'long';
+  else if (target.ji < 0 && solidAt(lv, target.x, target.y)) why = 'ground';
+  else if (segHitsNoBuild(lv, A.x, A.y, target.x, target.y)) why = 'boat';
+  else if (target.ji >= 0 && design.beams.some(b => (b.a === drag.from && b.b === target.ji) || (b.b === drag.from && b.a === target.ji))) why = 'dup';
+  drag.to = target; drag.ok = !why; drag.why = why;
+}
+function finishDrag() {
+  if (!drag || !drag.to) return;
+  if (drag.ok) {
+    snapshot();
+    let bi = drag.to.ji;
+    if (bi < 0) { design.joints.push({ x: drag.to.x, y: drag.to.y }); bi = design.joints.length - 1; }
+    design.beams.push({ a: drag.from, b: bi, mat: tool });
+    saveDesign(); sndClick();
+  } else if (drag.why === 'long') say(MATERIALS[tool].name + ' je na takový trám moc krátké. Udělej mezi tím další tečku.');
+  else if (drag.why === 'ground') say('Do země se stavět nedá. Trám veď vzduchem.');
+  else if (drag.why === 'boat') say('Tady musí proplout lodička. Do modrého rámečku nestav.');
+}
+cv.addEventListener('pointerdown', e => {
+  if (mode !== 'build') return;
+  audio();
+  const r = cv.getBoundingClientRect(), dpr = cv.width / r.width, p = toWorld((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr);
+  if (tool === 'guma') {
+    let best = -1, bd = 16 / view.s * 1.4;
+    design.beams.forEach((b, i) => { const d = segDist(p, design.joints[b.a], design.joints[b.b]); if (d < bd) { bd = d; best = i; } });
+    if (best >= 0) { snapshot(); design.beams.splice(best, 1); cleanup(); saveDesign(); noise(0.12, 900, 0.4); }
+    return;
+  }
+  const ji = nearestJoint(p, 30 / view.s * 1.2);
+  if (ji < 0) { say('Začni u tečky – oranžové nebo bílé.'); return; }
+  drag = { from: ji, to: null, ok: false };
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const r = cv.getBoundingClientRect(), dpr = cv.width / r.width;
+  evaluateDrag(toWorld((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr));
+});
+const endDrag = () => { if (drag) { finishDrag(); drag = null; } };
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', () => { drag = null; });
+
+document.querySelectorAll('#mo-game .mat').forEach(b => b.addEventListener('click', () => {
+  tool = b.dataset.mat;
+  document.querySelectorAll('#mo-game .mat').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (tool === 'guma') say('Klepni na trám, který chceš smazat.');
+  else if (tool === 'ocel') say('Ocel je silnější a delší než dřevo.');
+  else say('Dřevo je lehké, ale slabší.');
+}));
+$('undo').addEventListener('click', () => { if (!history.length) return; design = JSON.parse(history.pop()); saveDesign(); });
+$('clear').addEventListener('click', () => { if (!design.beams.length) return; snapshot(); design = freshDesign(); saveDesign(); say('Smazáno. Můžeš začít znovu. Když se spleteš, tlačítko Zpět to vrátí.'); });
+$('hint').addEventListener('click', () => {
+  showHint = !showHint;
+  say(showHint ? 'Trojúhelníky drží, čtverce se kroutí. Postav most podle světlých čar.' : 'Nápověda je schovaná.');
+});
+
+// ---------- testing ----------
+let raf = 0, last = 0, ended = false, running = false;
+function startTest() {
+  if (!design.beams.length) { say('Nejdřív postav most. Táhni prstem od oranžové tečky.'); return; }
+  audio(); mode = 'test'; ended = false; splashes = [];
+  sim = buildSim(lv, design);
+  $('buildTools').hidden = true; $('testTools').hidden = false;
+  say('Jede ' + CARS[lv.car].name + '! Zelené trámy jsou v pohodě, červené to mají těžké.');
+}
+function backToBuild() { mode = 'build'; sim = null; $('buildTools').hidden = false; $('testTools').hidden = true; $('winBox').hidden = true; say(lv.intro, false); }
+$('test').addEventListener('click', startTest);
+$('backBuild').addEventListener('click', backToBuild);
+
+function handleEvents() {
+  if (!sim || !sim.events.length) return;
+  for (const ev of sim.events) {
+    if (ev === 'crack') sndCrack();
+    if (ev === 'splash' && !ended) {
+      ended = true; sndSplash();
+      for (let i = 0; i < 26; i++) splashes.push({ x: sim.car.x + (Math.random() - 0.5) * 40, y: lv.water, vx: (Math.random() - 0.5) * 160, vy: -120 - Math.random() * 220, life: 1 });
+      setTimeout(() => say('Šplouch! Most nevydržel. Zkus přidat trojúhelníky nebo silnější ocel.'), 300);
+    }
+    if (ev === 'win' && !ended) {
+      ended = true; sndWin();
+      const first = !isWon(lv.id); markWon(lv.id);
+      const isLast = LEVELS.indexOf(lv) === LEVELS.length - 1;
+      $('winText').textContent = (first ? 'Máš hvězdičku! ' : '') + (isLast ? 'Prošel jsi všechny úrovně!' : 'Zkus další, těžší most.');
+      $('next').hidden = isLast;
+      setTimeout(() => { $('winBox').hidden = false; say('Hurá! Most vydržel. ' + $('winText').textContent); }, 500);
+    }
+  }
+  sim.events.length = 0;
+}
+function loop(now) {
+  if ($('game').hidden) { running = false; return; }
+  const dt = Math.min(1 / 30, (now - last) / 1000 || 0); last = now; tClock += dt;
+  if (mode === 'test' && sim) step(sim, Math.min(dt, 1 / 50));
+  handleEvents();
+  for (const p of splashes) { p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 0.9; }
+  splashes = splashes.filter(p => p.life > 0);
+  if (!$('game').hidden) render();
+  raf = requestAnimationFrame(loop);
+}
+
+// ---------- screens ----------
+function openLevel(L) {
+  lv = L; design = ls.get('mosty-most-' + L.id) || freshDesign(); history = []; showHint = false; mode = 'build'; sim = null;
+  go('mo-game'); $('winBox').hidden = true;
+  $('buildTools').hidden = false; $('testTools').hidden = true;
+  $('lvName').textContent = L.id + '. ' + L.name;
+  resize(); say(L.intro);
+  if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
+}
+$('toMenu').addEventListener('click', () => { quiet(); go('mo-menu'); renderMenu(); });
+$('home').addEventListener('click', () => { quiet(); go('home'); });
+document.getElementById('openBridges').addEventListener('click', () => { quiet(); if (typeof animToken !== 'undefined') animToken++; go('mo-menu'); renderMenu(); });
+$('again').addEventListener('click', backToBuild);
+$('next').addEventListener('click', () => { const i = LEVELS.indexOf(lv); if (i < LEVELS.length - 1) openLevel(LEVELS[i + 1]); });
+
+function renderMenu() {
+  const wrap = $('levels'); wrap.textContent = '';
+  const got = LEVELS.filter(L => isWon(L.id)).length;
+  $('totalStars').innerHTML = STAR + got + ' z ' + LEVELS.length;
+  for (const L of LEVELS) {
+    const b = document.createElement('button'); b.className = 'lcard';
+    const c = document.createElement('canvas'); c.width = 500; c.height = 300;
+    const g = c.getContext('2d'); const s = Math.min(500 / WORLD_W, 300 / WORLD_H);
+    drawScene(g, L, 500, 300, s, (500 - WORLD_W * s) / 2, (300 - WORLD_H * s) / 2, 0, { anchors: true, zone: true });
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<span class="num">${L.id}.</span><b></b>${isWon(L.id) ? STAR : STAR.replace('class="mstar"', 'class="mstar off"')}`;
+    row.querySelector('b').textContent = L.name;
+    b.append(c, row);
+    b.addEventListener('click', () => { audio(); openLevel(L); });
+    wrap.appendChild(b);
+  }
+}
+
+
+})();
 </script>
 </body>
 </html>
